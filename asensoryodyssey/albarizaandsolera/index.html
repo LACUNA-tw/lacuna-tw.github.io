@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1110">
+<title>白堊土與時光階梯</title>
+<meta name="description" content="LACUNA × Valdespino｜A Sensory Odyssey 第二樂章《白堊土與時光階梯》2026.12.8–2027.1.8">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500;900&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap">
+<style>
+/* Layout: a route through Jerez — chalk hills, a solera that pours, three stations on a line, a passport that takes stamps. LACUNA slate / 5435 blue / Cool Gray 1 as the frame; Albariza chalk and three sherry tones (straw, amber, ebony) as the movement's own light. Single dark look. */
+:root{
+  --ink:#0e1110;--panel:#151918;--line:#262c2b;--slate:#636968;--fog:#dcd7d7;--mute:#8a908f;--blue:#9bb4c3;
+  --chalk:#e9e3d5;       /* Albariza */
+  --amber:#d39a4a;       /* the movement accent: oloroso in the light */
+  --fino:#e6d698;--origen:#c27c35;--px:#5a2a1a;--px-hi:#9a4a2a;
+  --f-lat:"Jost","Futura","Avenir Next","Noto Sans TC",sans-serif;
+  --f-zh:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-it:"Cormorant Garamond",Georgia,serif;
+  --hdr:56px;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--ink);color:var(--fog);font-family:var(--f-zh);font-size:15px;line-height:1.85;font-weight:300;-webkit-font-smoothing:antialiased;width:100%;position:relative}
+[hidden]{display:none!important}
+h1,h2,h3,h4{margin:0;font-weight:300;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+:focus-visible{outline:1px solid var(--fog);outline-offset:3px}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--f-lat);font-size:11px;font-weight:400;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+.title{font-size:24px;letter-spacing:.24em;line-height:1.5}
+.it{font-family:var(--f-it);font-style:italic;letter-spacing:.02em}
+.head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;margin-bottom:36px}
+.head p{color:var(--mute);font-size:14px;max-width:26em}
+.w,.wg{display:inline!important;border:0!important;padding:0!important;margin:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;font:inherit!important;letter-spacing:inherit!important;color:inherit!important;text-transform:inherit!important;opacity:1!important;animation:none!important}
+.w{white-space:nowrap}
+
+/* header */
+.hdr{position:fixed;z-index:30;left:0;right:0;top:0;padding-top:env(safe-area-inset-top,0px);transition:background .4s,box-shadow .4s}
+.hdr.solid{background:rgba(14,17,16,.94);box-shadow:0 1px 0 var(--line)}
+.hdr-in{max-width:560px;margin:0 auto;height:var(--hdr);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.chap-at{font-family:var(--f-lat);font-size:11px;letter-spacing:.28em}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{height:14px;width:auto}
+.brand i{font-style:normal;font-family:var(--f-lat);font-size:10px;color:var(--mute)}
+.brand b{font-family:var(--f-lat);font-weight:400;font-size:11.5px;letter-spacing:.3em}
+.brand img.vd{height:10px;opacity:.95}
+.bgm{justify-self:end;display:flex;align-items:center;gap:8px;height:40px;font-family:var(--f-lat);font-size:10.5px;letter-spacing:.24em}
+.bgm .eq{display:flex;align-items:flex-end;gap:2px;height:12px}
+.bgm .eq i{width:2px;height:3px;background:var(--fog)}
+.bgm.on .eq i{animation:eq 1.1s ease-in-out infinite}
+.bgm.on .eq i:nth-child(2){animation-delay:-.4s}.bgm.on .eq i:nth-child(3){animation-delay:-.8s}.bgm.on .eq i:nth-child(4){animation-delay:-.2s}
+@keyframes eq{0%,100%{height:3px}50%{height:12px}}
+.progress{position:fixed;z-index:31;left:0;right:0;top:env(safe-area-inset-top,0px);height:2px;pointer-events:none}
+.progress i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--fino),var(--origen),var(--px-hi))}
+#dust{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none;mix-blend-mode:screen}
+
+/* hero */
+.hero{position:relative;max-width:560px;margin:0 auto}
+.hero-photo{position:relative;margin-top:calc(var(--hdr) + env(safe-area-inset-top,0px));overflow:hidden}
+.hero-photo img,.hero-photo video{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;background:var(--ink);animation:posterIn 2.2s cubic-bezier(.2,.7,.2,1) both;filter:brightness(.82) contrast(1.05);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.45) 0,#000 20%,#000 46%,rgba(0,0,0,.35) 76%,transparent 96%);mask-image:linear-gradient(180deg,rgba(0,0,0,.45) 0,#000 20%,#000 46%,rgba(0,0,0,.35) 76%,transparent 96%)}
+@keyframes posterIn{from{opacity:0;transform:scale(1.04);filter:blur(6px) brightness(.5)}}
+.hero-text{position:relative;z-index:2;margin-top:-118px;padding-bottom:72px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.hero h1{font-weight:900;font-size:clamp(30px,9.6vw,44px);letter-spacing:.16em;padding-left:.16em;line-height:1.25;text-shadow:0 4px 30px rgba(14,17,16,.9)}
+.hero h1 span{display:inline-block;animation:glyph 1.4s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.09s + .6s)}
+@keyframes glyph{from{opacity:0;filter:blur(10px)}}
+.hero .en{font-family:var(--f-it);font-style:italic;font-size:clamp(20px,6vw,26px);color:var(--chalk);line-height:1.2}
+.hero .sub{font-family:var(--f-lat);font-size:10.5px;letter-spacing:.3em;color:var(--mute);text-transform:uppercase}
+.hero .meta{display:flex;gap:18px;align-items:center;font-family:var(--f-lat);font-size:14px;letter-spacing:.3em;color:var(--amber);margin-top:6px}
+.hero .meta i{width:40px;height:1px;background:var(--amber)}
+.hero .en,.hero .sub,.hero .meta,.hero .eyebrow{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}
+.hero .eyebrow{animation-delay:.4s}.hero .en{animation-delay:1.3s}.hero .sub{animation-delay:1.5s}.hero .meta{animation-delay:1.7s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.down{position:absolute;z-index:3;left:50%;bottom:-26px;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:var(--chalk);color:var(--ink);display:grid;place-items:center;animation:rise 1s 2s both}
+.down svg{width:18px;height:18px;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(3px)}}
+
+/* pages & sections */
+main{padding-bottom:24px}
+.page{padding-top:calc(var(--hdr) + env(safe-area-inset-top,0px) + 40px)}
+#p-story{padding-top:0}
+section{padding-block:64px}
+section + section{border-top:1px solid var(--line)}
+.chap{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;padding-bottom:8px}
+.chap .num{font-family:var(--f-lat);font-weight:300;font-size:104px;line-height:.9;color:transparent;-webkit-text-stroke:1px var(--chalk);letter-spacing:.04em;margin-bottom:4px}
+.chap h2{font-size:26px;letter-spacing:.3em;padding-left:.3em}
+.chap p{color:var(--mute);font-size:14px;max-width:24em}
+.chap + section{border-top:0;padding-top:30px}
+.prose{display:grid;gap:18px;text-align:center}
+.prose p{font-size:15.5px}
+.prose .lead{font-size:17px;letter-spacing:.12em}
+.route-line{display:flex;justify-content:center;gap:10px;align-items:center;margin-top:30px;font-family:var(--f-lat);font-size:10.5px;letter-spacing:.24em;color:var(--mute);flex-wrap:wrap}
+.route-line i{width:22px;height:1px;background:var(--slate)}
+.route-line b{font-weight:400;color:var(--fog)}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:34px;border-block:1px solid var(--line)}
+.facts div{padding:16px 4px;text-align:center;min-width:0}
+.facts b{display:block;font-family:var(--f-lat);font-weight:300;font-size:24px;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--chalk)}
+.facts span{display:block;font-size:10.5px;color:var(--mute);letter-spacing:.06em;line-height:1.5}
+@media (max-width:380px){.facts b{font-size:20px}}
+.bodega-list{margin:30px 0 0;padding:0;list-style:none;display:grid;gap:0}
+.bodega-list li{display:grid;grid-template-columns:30px 1fr;gap:10px;padding-block:16px;border-top:1px solid var(--line)}
+.bodega-list li:last-child{border-bottom:1px solid var(--line)}
+.bodega-list .n{font-family:var(--f-it);font-style:italic;font-size:22px;color:var(--amber);line-height:1.2}
+.bodega-list h3{font-size:16px;letter-spacing:.14em}
+.bodega-list p{font-size:13.5px;color:var(--mute);margin-top:2px}
+
+/* round next button */
+.next-wrap{display:flex;justify-content:center;padding-block:8px 64px}
+.glowline{position:relative;display:block;width:156px;height:156px;padding:2px;border-radius:50%;overflow:hidden;isolation:isolate;animation:pulseA 2.6s ease-out infinite}
+.glowline::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 58%,#ffe7bf 80%,#fff 88%,transparent 95%);animation:spin 2.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulseA{0%{box-shadow:0 0 0 0 rgba(211,154,74,.5),0 18px 50px rgba(211,154,74,.18)}70%,100%{box-shadow:0 0 0 22px rgba(211,154,74,0),0 18px 50px rgba(211,154,74,.18)}}
+.btn-next{position:relative;overflow:hidden;width:100%;height:100%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(circle at 35% 30%,#f2c98c,var(--amber) 45%,#a8682a 100%);color:#1e1206}
+.btn-next::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.55) 50%,transparent 62%);background-size:260% 100%;background-position:130% 0;animation:sheen 2.6s ease-in-out infinite;mix-blend-mode:soft-light;pointer-events:none}
+@keyframes sheen{0%{background-position:130% 0}45%,100%{background-position:-30% 0}}
+.btn-next small{font-family:var(--f-lat);font-size:9px;letter-spacing:.24em;opacity:.7}
+.btn-next .zh{font-size:17px;letter-spacing:.24em;padding-left:.24em;font-weight:400}
+.btn-next svg{width:34px;height:14px;animation:nudge 1.3s ease-in-out infinite}
+.btn-next svg .ln{stroke-dasharray:36;stroke-dashoffset:36;animation:drawln 1.3s ease-in-out infinite}
+@keyframes drawln{0%{stroke-dashoffset:36}40%,100%{stroke-dashoffset:0}}
+@keyframes nudge{50%{transform:translateX(5px)}}
+.btn-next:active{transform:scale(.97)}
+
+/* buttons */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;background:var(--chalk);color:var(--ink);font-size:14px;letter-spacing:.2em;font-weight:400;width:100%}
+.btn.o{background:transparent;color:var(--fog);box-shadow:inset 0 0 0 1px var(--slate)}
+.btn small{font-family:var(--f-lat);font-size:10px;letter-spacing:.24em;opacity:.65}
+
+/* map */
+.map{position:relative;margin-top:6px}
+.map svg{display:block;width:100%;height:auto;overflow:visible}
+.map .sea{fill:#122028}
+.map .land{fill:#1a1e1c;stroke:var(--slate);stroke-width:.8}
+.map .river{fill:none;stroke:#3d5a68;stroke-width:2.2;stroke-linecap:round}
+.map .tri{fill:rgba(233,227,213,.05);stroke:var(--chalk);stroke-width:.8;stroke-dasharray:3 4;opacity:.7}
+.map .lbl{font-family:var(--f-lat);font-size:8px;letter-spacing:.24em;fill:var(--mute)}
+.map .pin{cursor:pointer}
+.map .pin circle.d{fill:var(--chalk)}
+.map .pin circle.r{fill:none;stroke:var(--chalk);stroke-width:1;transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
+.map .pin text{font-family:var(--f-zh);font-size:10px;fill:var(--fog);letter-spacing:.12em}
+.map .pin.on circle.d{fill:var(--amber)}
+.map .pin.on text{fill:var(--amber)}
+@keyframes ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+.map .east{font-family:var(--f-zh);font-size:9px;fill:var(--amber);letter-spacing:.12em}
+.map-note{margin-top:18px;box-shadow:inset 0 0 0 1px var(--line);min-height:150px;overflow:hidden}
+.map-note .mn-tx{padding:16px 18px 20px;display:grid;gap:6px}
+.mn-ph{position:relative;margin:0;aspect-ratio:16/10;background:var(--panel);overflow:hidden}
+.mn-ph img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transform:scale(1.04);transition:opacity .7s,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.mn-ph img.on{opacity:1;transform:scale(1)}
+.mn-ph::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(14,17,16,.75));pointer-events:none}
+.mn-ph figcaption{position:absolute;left:14px;right:14px;bottom:10px;z-index:1;font-size:11px;letter-spacing:.06em;color:var(--fog);line-height:1.5;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.map-note .eyebrow{color:var(--amber)}
+.map-note h3{font-size:17px;letter-spacing:.16em}
+.map-note p{font-size:13.5px;color:var(--mute)}
+.map-note.swap{animation:rise .5s cubic-bezier(.2,.7,.2,1)}
+
+/* albariza */
+.soil{position:relative;margin-top:4px;aspect-ratio:16/10;max-width:100%;overflow:hidden;background:#d9d2c1}
+.soil canvas{position:absolute;inset:0;width:100%;height:100%}
+.soil-cap{display:flex;justify-content:space-between;margin-top:10px;font-family:var(--f-lat);font-size:10px;letter-spacing:.26em;color:var(--mute)}
+.soil-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.soil-facts div{text-align:center;min-width:0}
+.soil-facts b{display:block;font-weight:400;font-size:15px;letter-spacing:.14em}
+.soil-facts span{display:block;font-size:12px;color:var(--mute);line-height:1.65;margin-top:4px}
+
+/* three ways of time */
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.way{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.way .ic{width:100%;aspect-ratio:1;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#1b2120,var(--ink) 75%)}
+.way .ic svg{width:72%;height:72%;fill:none;stroke:var(--chalk);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.way .eyebrow{font-size:8.5px;letter-spacing:.2em;margin-top:14px}
+.way h3{font-size:15px;letter-spacing:.14em;margin-top:4px}
+.way p{font-size:12px;color:var(--mute);line-height:1.7;margin-top:6px}
+.way .to{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);width:100%;font-size:11.5px;line-height:1.5}
+.way .to small{display:block;font-size:10px;color:var(--mute);letter-spacing:.12em}
+.flor-bub{animation:bub 3s ease-in-out infinite}
+@keyframes bub{50%{transform:translateY(-2px)}}
+
+/* solera */
+.solera{display:grid;gap:8px;margin-top:6px}
+.tier{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:10px}
+.tier .tl{font-family:var(--f-lat);font-size:9.5px;letter-spacing:.2em;color:var(--mute);line-height:1.35}
+.tier .tl b{display:block;font-family:var(--f-zh);font-weight:400;font-size:13px;letter-spacing:.12em;color:var(--fog)}
+.casks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cask{position:relative;aspect-ratio:1.55;border-radius:46% / 50%;overflow:hidden;background:#1b1714;box-shadow:inset 0 0 0 1.5px #5c4a37,inset 0 0 18px rgba(0,0,0,.7)}
+.cask::before,.cask::after{content:"";position:absolute;top:0;bottom:0;width:2px;background:#5c4a37;z-index:2}
+.cask::before{left:22%}.cask::after{right:22%}
+.cask i{position:absolute;left:0;right:0;bottom:0;height:var(--f,80%);background:linear-gradient(180deg,var(--c1),var(--c2));transition:height 1s cubic-bezier(.6,0,.3,1),background 1.2s}
+.cask i::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:rgba(255,255,255,.25)}
+.flow{height:14px;position:relative;margin-left:86px}
+.flow span{position:absolute;left:16.6%;top:0;width:4px;height:4px;border-radius:50%;background:var(--amber);opacity:0}
+.flow span:nth-child(2){left:50%}.flow span:nth-child(3){left:83.3%}
+.flow.go span{animation:drip .7s ease-in}
+@keyframes drip{0%{opacity:1;transform:translateY(-6px)}100%{opacity:0;transform:translateY(16px)}}
+.sol-out{display:grid;grid-template-columns:1fr 1fr;margin-top:22px;border-block:1px solid var(--line)}
+.sol-out div{padding:14px 6px;text-align:center}
+.sol-out div + div{box-shadow:-1px 0 0 var(--line)}
+.sol-out b{display:block;font-family:var(--f-lat);font-weight:300;font-size:30px;font-variant-numeric:tabular-nums;color:var(--chalk)}
+.sol-out span{font-size:11px;color:var(--mute);letter-spacing:.1em}
+.sol-step{text-align:center;font-size:13.5px;color:var(--mute);margin-top:16px;min-height:3.5em}
+.sol-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+
+/* flight */
+.price{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding-block:10px 36px}
+.price b{font-family:var(--f-lat);font-weight:300;font-size:50px;letter-spacing:.06em;line-height:1}
+.price b small{font-size:14px;letter-spacing:.2em;margin-right:8px;vertical-align:.9em}
+.price span{color:var(--mute);font-size:13.5px;letter-spacing:.12em}
+.price .single{margin-top:6px;font-size:12.5px}
+.route{position:relative;display:grid;gap:56px;padding-left:34px}
+.route::before{content:"";position:absolute;left:8px;top:14px;bottom:14px;width:1px;background:linear-gradient(var(--fino),var(--origen),var(--px-hi))}
+.st{position:relative}
+.st::before{content:"";position:absolute;left:-31px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 4px var(--ink),0 0 18px var(--sc)}
+.st .eyebrow{color:var(--sc)}
+.st h3{font-size:21px;letter-spacing:.14em;margin-top:6px;line-height:1.4}
+.st .name{font-family:var(--f-it);font-style:italic;font-size:18px;color:var(--chalk);margin-top:2px}
+.st .role{display:inline-block;margin-top:10px;font-size:11.5px;letter-spacing:.16em;padding:2px 10px;box-shadow:inset 0 0 0 1px var(--sc);color:var(--fog)}
+.st-body{display:grid;grid-template-columns:88px 1fr;gap:18px;margin-top:18px;align-items:start}
+.st-body > div{min-width:0}
+.st h3.cn{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:28px;letter-spacing:.02em;line-height:1.15}
+.ings{list-style:none;margin:6px 0 0;padding:0;display:grid}
+.ings li{font-family:'Jost',sans-serif;font-size:13px;letter-spacing:.08em;color:var(--fog);padding:9px 0;border-bottom:1px solid var(--line)}
+.ings li:last-child{border-bottom:0}
+.ings li.sp{color:var(--chalk)}
+.ings li.vd{color:var(--sc);font-weight:500}
+.side{margin-top:26px;padding:20px 18px;box-shadow:inset 0 0 0 1px var(--line);display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:linear-gradient(135deg,rgba(211,154,74,.08),transparent 60%)}
+.side .plus{font-size:26px;color:var(--amber);line-height:1}
+.side .eyebrow{color:var(--amber)}
+.side h3{font-size:19px;letter-spacing:.18em;margin:4px 0}
+.side p{font-size:12.5px;color:var(--mute)}
+.side b{font-family:'Jost',sans-serif;font-weight:300;font-size:26px;color:var(--chalk);text-align:right;line-height:1}
+.side b small{display:block;font-size:10px;letter-spacing:.2em;color:var(--mute);margin-bottom:4px}
+.bottle{position:relative;display:flex;justify-content:center;padding:6px 0 10px}
+.bottle::before{content:"";position:absolute;left:50%;top:46%;width:150px;height:150px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--sc) 55%,transparent),transparent);opacity:.55;filter:blur(6px)}
+.bottle img{position:relative;width:auto;height:290px;max-width:none;filter:drop-shadow(0 14px 18px rgba(0,0,0,.6))}
+.ph{margin:26px 0 0;position:relative}
+.ph img{display:block;width:100%;height:auto;background:var(--panel)}
+.ph.wide{margin-inline:-20px}
+.ph.wide figcaption{padding-inline:20px}
+.ph figcaption{font-size:11.5px;color:var(--mute);letter-spacing:.06em;margin-top:9px;line-height:1.6}
+.head .seal{display:block;width:64px;height:auto;margin:0 auto 14px;opacity:.9}
+.st p{font-size:14px}
+.notes{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.notes span{font-size:11.5px;padding:1px 9px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute)}
+.st .pp{margin-top:12px;font-family:var(--f-lat);font-size:12px;letter-spacing:.16em;color:var(--mute)}
+/* ---- pairing layout v2 ---- */
+.deal{position:relative;margin:4px 0 40px;padding:28px 20px 24px;text-align:center;border-radius:4px;background:radial-gradient(120% 90% at 50% 0%,rgba(211,154,74,.22),rgba(211,154,74,.04) 60%,transparent),var(--panel);box-shadow:inset 0 0 0 1px rgba(211,154,74,.55),0 20px 50px rgba(0,0,0,.35)}
+.deal-tag{display:inline-block;font-family:var(--f-lat);font-size:11px;letter-spacing:.3em;color:var(--ink);background:var(--amber);padding:5px 12px 4px;border-radius:2px}
+.deal-price{display:flex;justify-content:center;align-items:flex-start;gap:6px;margin-top:14px;color:var(--amber);line-height:.9}
+.deal-price small{font-family:var(--f-lat);font-size:18px;letter-spacing:.12em;margin-top:12px}
+.deal-price b{font-family:var(--f-lat);font-weight:400;font-size:92px;letter-spacing:.02em;text-shadow:0 0 34px rgba(211,154,74,.45)}
+.deal-eq{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:20px;padding-top:18px;border-top:1px solid rgba(211,154,74,.3)}
+.deal-eq b{display:block;font-weight:500;font-size:16px;letter-spacing:.1em;color:var(--chalk)}
+.deal-eq small{display:block;font-size:12px;letter-spacing:.14em;color:var(--mute);margin-top:3px}
+.deal-eq em{font-style:normal;font-size:24px;color:var(--amber)}
+.route{padding-left:0;gap:18px}
+.route::before,.st::before{display:none}
+.st{padding:22px 20px 22px 22px;background:var(--panel);box-shadow:inset 3px 0 0 var(--sc),inset 0 0 0 1px var(--line);border-radius:3px}
+.st .eyebrow{font-size:11.5px;letter-spacing:.22em}
+.st h3.cn{font-size:32px;margin-top:6px;color:var(--chalk)}
+.st .name{font-family:var(--f-zh);font-style:normal;font-size:13.5px;letter-spacing:.08em;color:var(--fog);margin-top:6px}
+.st-body{grid-template-columns:1fr 70px;gap:14px;margin-top:16px;align-items:center}
+.st-body .bottle{order:2;padding:0}
+.st-body .bottle::before{width:110px;height:110px}
+.st-body .bottle img{height:220px}
+.ing-g + .ing-g{margin-top:16px}
+.ing-g .lab{display:block;font-family:var(--f-lat);font-size:10.5px;letter-spacing:.22em;color:var(--mute);margin-bottom:4px}
+.ings{margin:0}
+.ings li{font-size:15px;letter-spacing:.04em;color:var(--chalk);padding:8px 0;line-height:1.4}
+.ings li.vd{color:var(--sc);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips span{font-family:var(--f-lat);font-size:14px;letter-spacing:.04em;color:var(--chalk);padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--sc) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 45%,transparent)}
+.st .lock{margin-top:18px}
+.side{margin-top:18px;border-radius:3px;grid-template-columns:auto 1fr}
+.side h3{font-size:20px}
+.side p{font-size:13px}
+.deal-recap{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding:16px 20px;border-radius:3px;background:var(--amber);color:var(--ink)}
+.deal-recap span{font-size:13.5px;letter-spacing:.08em;font-weight:500}
+.deal-recap b{font-family:var(--f-lat);font-weight:500;font-size:32px;line-height:1;white-space:nowrap}
+.deal-recap b small{font-size:12px;letter-spacing:.12em;margin-right:4px;vertical-align:.7em}
+/* ---- reservation tiles: four equal boxes ---- */
+.cta{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-auto-rows:88px !important;gap:10px !important}
+.cta > a,.cta > button{box-sizing:border-box !important;grid-column:auto !important;grid-row:auto !important;width:100% !important;height:100% !important;min-height:0 !important;margin:0 !important;padding:12px 8px !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;gap:6px !important;text-align:center !important;font:inherit !important;line-height:1.3 !important;color:var(--chalk) !important;background:var(--panel) !important;border:0 !important;border-radius:3px !important;box-shadow:inset 0 0 0 1px var(--line) !important;text-decoration:none !important;cursor:pointer}
+.cta > a b,.cta > button b{font-family:var(--f-zh) !important;font-weight:500 !important;font-size:15px !important;letter-spacing:.14em !important;color:var(--chalk) !important;margin:0 !important}
+.cta > a small,.cta > button small{display:block !important;font-family:var(--f-lat) !important;font-size:10.5px !important;letter-spacing:.18em !important;color:var(--mute) !important;white-space:nowrap !important;margin:0 !important}
+.cta > a:hover,.cta > button:hover{box-shadow:inset 0 0 0 1px var(--amber) !important}
+.st .pp b{font-weight:400;color:var(--fog)}
+.lock{margin-top:22px;display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;padding:16px;box-shadow:inset 0 0 0 1px var(--line);text-align:left;width:100%}
+.lock svg{width:64px;height:64px;overflow:visible}
+.lock .shackle{transform-origin:46px 30px;transition:transform .8s cubic-bezier(.3,1.6,.5,1)}
+.lock.open .shackle{transform:translate(0,-8px) rotate(28deg)}
+.lock .kh{transition:fill .6s}
+.lock.open .kh{fill:#ffd37a}
+.lock b{display:block;font-weight:400;font-size:14px;letter-spacing:.14em}
+.lock small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.lock-reveal{overflow:hidden;max-height:0;opacity:0;transition:max-height .9s cubic-bezier(.2,.7,.2,1),opacity .6s}
+.lock-reveal.show{max-height:300px;opacity:1}
+.lock-reveal p{padding-top:16px;font-size:14px;color:var(--chalk);text-align:center;letter-spacing:.08em}
+
+/* passport */
+.pass{position:relative;margin-top:8px;padding:22px 20px 24px;color:#2b241a;background:#e6dfcf;box-shadow:0 30px 70px rgba(0,0,0,.55);overflow:hidden}
+.pass::before{content:"";position:absolute;inset:0;background-image:var(--tex);background-size:cover;opacity:.9;pointer-events:none}
+.pass > *{position:relative}
+.pass-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid rgba(43,36,26,.25);padding-bottom:12px}
+.pass-top .t1{font-family:var(--f-lat);font-size:10px;letter-spacing:.34em;opacity:.7}
+.pass-top h3{font-family:var(--f-lat);font-weight:500;font-size:22px;letter-spacing:.24em;margin-top:2px}
+.pass-top .zh{font-size:13px;letter-spacing:.3em}
+.pass-top img{width:70px;filter:invert(1) brightness(.2);opacity:.8;margin-top:4px}
+.pass-name{display:flex;align-items:baseline;gap:10px;margin-top:14px;font-family:var(--f-lat);font-size:10px;letter-spacing:.3em;opacity:.8}
+.pass-name input{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px dashed rgba(43,36,26,.45);font:inherit;font-family:var(--f-zh);font-size:16px;letter-spacing:.1em;color:#2b241a;padding:2px 0;border-radius:0}
+.pass-name input:focus{outline:none;border-bottom-style:solid}
+.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.slot{position:relative;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 0 1.2px rgba(43,36,26,.35);user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none}
+.slot .ph{font-family:var(--f-lat);font-size:9px;letter-spacing:.2em;opacity:.55;line-height:1.5}
+.slot .ph b{display:block;font-family:var(--f-it);font-style:italic;font-weight:500;font-size:22px;letter-spacing:0;opacity:.9}
+.slot .ring{position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(#2b241a calc(var(--p,0)*1%),transparent 0);-webkit-mask:radial-gradient(circle,transparent 66%,#000 67%);mask:radial-gradient(circle,transparent 66%,#000 67%);opacity:.75}
+.slot svg.stamp{position:absolute;inset:-6%;width:112%;height:112%;opacity:0;transform:scale(1.8) rotate(var(--r,0deg))}
+.slot.done svg.stamp{opacity:.88;transform:scale(1) rotate(var(--r,0deg));transition:transform .28s cubic-bezier(.5,0,.75,0),opacity .12s}
+.slot.done .ph{opacity:0}
+.slot.done.thud{animation:thud .35s .26s}
+@keyframes thud{30%{transform:translate(1px,2px)}60%{transform:translate(-1px,-1px)}}
+.pass-help{margin-top:16px;font-size:11.5px;opacity:.7;text-align:center;letter-spacing:.06em}
+.pass-foot{display:flex;justify-content:space-between;margin-top:16px;padding-top:10px;border-top:1px solid rgba(43,36,26,.25);font-family:var(--f-lat);font-size:9.5px;letter-spacing:.24em;opacity:.65}
+.flight-hold{margin-top:18px}
+.hold{position:relative;overflow:hidden;width:100%;min-height:52px;box-shadow:inset 0 0 0 1px var(--slate);font-size:13.5px;letter-spacing:.16em;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none}
+.hold i{position:absolute;inset:0;width:0;background:rgba(211,154,74,.3)}
+.hold span{position:relative}
+.reward{margin-top:22px;padding:24px 20px;text-align:center;display:grid;gap:10px;box-shadow:inset 0 0 0 1px var(--slate);position:relative}
+.reward.locked{opacity:.55}
+.reward .eyebrow{color:var(--amber)}
+.reward h3{font-size:18px;letter-spacing:.2em}
+.reward p{font-size:12.5px;color:var(--mute)}
+.reward .code{font-family:var(--f-lat);font-size:22px;letter-spacing:.24em;color:var(--chalk)}
+.reward.unlocked{box-shadow:inset 0 0 0 1px var(--amber),0 0 40px rgba(211,154,74,.18);animation:rise .8s cubic-bezier(.2,.7,.2,1)}
+.done-stamp{position:absolute;right:14px;top:12px;transform:rotate(-10deg);box-shadow:inset 0 0 0 1px var(--amber);color:var(--amber);padding:2px 10px;letter-spacing:.24em;font-size:13px}
+
+/* reservation */
+.cta{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cta a,.cta button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;padding:8px 2px;box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;text-align:center;min-width:0}
+.cta b{font-weight:400;font-size:12.5px;letter-spacing:.12em;white-space:nowrap}
+.cta small{font-family:var(--f-lat);font-size:8.5px;letter-spacing:.12em;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.rules{margin:32px 0 0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:r}
+.rules li{display:grid;grid-template-columns:26px 1fr;gap:6px;font-size:13.5px;color:var(--mute);counter-increment:r}
+.rules li::before{content:counter(r,decimal-leading-zero);font-family:var(--f-lat);font-size:11px;color:var(--slate);padding-top:3px}
+
+/* previous chapter */
+.prev-wrap{display:flex;justify-content:center;padding-block:8px 56px}
+.btn-prev{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 26px;box-shadow:inset 0 0 0 1px var(--slate);color:var(--fog);border-radius:999px;transition:box-shadow .3s,color .3s}
+.btn-prev:hover{box-shadow:inset 0 0 0 1px var(--amber);color:var(--chalk)}
+.btn-prev svg{width:34px;height:14px;transition:transform .3s}
+.btn-prev:hover svg{transform:translateX(-4px)}
+.btn-prev span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.35}
+.btn-prev small{font-family:var(--f-lat);font-size:9px;letter-spacing:.24em;color:var(--mute)}
+.btn-prev .zh{font-size:15px;letter-spacing:.22em}
+
+/* footer, tabs, wipe */
+footer{padding-top:40px;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);text-align:center;display:grid;gap:8px;justify-items:center}
+footer img{width:88px;opacity:.5;margin-bottom:10px}
+footer .warn{font-size:14px;letter-spacing:.34em}
+footer p{font-size:11.5px;color:var(--mute);letter-spacing:.06em}
+.credit{margin-top:14px;display:grid;gap:2px}
+.credit span:first-child{font-family:var(--f-lat);font-size:9.5px;letter-spacing:.34em;color:var(--slate)}
+.credit span:last-child{font-family:var(--f-lat);font-size:12.5px;letter-spacing:.14em}
+.tabs{position:fixed;z-index:25;left:0;right:0;bottom:0;background:rgba(14,17,16,.96);box-shadow:0 -1px 0 var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+.tabs button{position:relative;padding:12px 2px 14px;display:flex;flex-direction:column;align-items:center;color:var(--slate);transition:color .3s}
+.tabs button b{font-family:var(--f-lat);font-weight:400;font-size:10px;letter-spacing:.24em}
+.tabs button span{font-size:12px;letter-spacing:.2em}
+.tabs button::before{content:"";position:absolute;top:-1px;left:30%;right:30%;height:1px;background:var(--amber);transform:scaleX(0);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tabs button[aria-current="page"]{color:var(--fog)}
+.tabs button[aria-current="page"]::before{transform:scaleX(1)}
+#wipe{position:fixed;inset:0;z-index:35;display:grid;place-content:start center;justify-items:center;gap:10px;padding-top:calc(var(--hdr) + env(safe-area-inset-top,0px) + min(min(100vw,560px)*.8,52vh) + 36px);background:var(--ink);overflow:hidden;opacity:0;transition:opacity .45s cubic-bezier(.4,0,.2,1);pointer-events:none}
+#wipe.on{opacity:1;pointer-events:auto}
+#wipe .w-img{position:absolute;left:0;right:0;margin:0 auto;top:calc(var(--hdr) + env(safe-area-inset-top,0px));width:min(100%,560px,calc(52vh*1.25));height:auto;aspect-ratio:5/4;object-fit:cover;filter:brightness(.82) contrast(1.05);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.45) 0,#000 20%,#000 46%,rgba(0,0,0,.35) 76%,transparent 96%);mask-image:linear-gradient(180deg,rgba(0,0,0,.45) 0,#000 20%,#000 46%,rgba(0,0,0,.35) 76%,transparent 96%);transform:scale(1.06);opacity:0;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .6s}
+#wipe.on .w-img{transform:scale(1);opacity:1}
+#wipe .w-num,#wipe .w-title{position:relative;z-index:1}
+#wipe .w-num{font-family:var(--f-lat);font-size:11px;letter-spacing:.4em;color:var(--mute)}
+#wipe .w-title{font-size:22px;letter-spacing:.4em;padding-left:.4em}
+#wipe.on .w-num,#wipe.on .w-title{animation:tin .8s cubic-bezier(.2,.7,.2,1) both}
+#wipe.on .w-title{animation-delay:.08s}
+@keyframes tin{from{opacity:0;filter:blur(10px);transform:translateY(12px)}to{opacity:1}}
+
+/* reveal */
+.rv{transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.pre{opacity:0;transform:translateY(24px)}
+.rv.pre.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><i id="prog"></i></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+<header class="hdr" id="hdr"><div class="hdr-in">
+  <span class="chap-at" id="chapAt">I / III</span>
+  <div class="brand"><img src="assets/lacuna.png" alt="LACUNA"><i>×</i><img class="vd" src="assets/img/valdespino-word.png" alt="VALDESPINO"></div>
+  <button class="bgm" id="bgmBtn" type="button" aria-pressed="false" aria-label="播放背景音樂"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>SOUND</span></button>
+</div></header>
+
+<main id="pages">
+<!-- ===== I 序章 ===== -->
+<article class="page" id="p-story" data-title="序章" data-num="I">
+<div class="hero">
+  <div class="hero-photo"><video id="heroImg" src="assets/video/hero.mp4" poster="assets/video/hero-poster.jpg" autoplay muted loop playsinline preload="auto" width="1000" height="800" aria-label="白堊土的特寫：龜裂的白色土塊與碎石"></video></div>
+  <div class="wrap hero-text">
+    <span class="eyebrow" style="color:var(--fog)">A Sensory Odyssey · Movement II</span>
+    <h1 aria-label="白堊土與時光階梯"><span style="--i:0">白</span><span style="--i:1">堊</span><span style="--i:2">土</span><span style="--i:3">與</span><br><span style="--i:4">時</span><span style="--i:5">光</span><span style="--i:6">階</span><span style="--i:7">梯</span></h1>
+    <p class="en">Albariza &amp; Solera</p>
+    <p class="sub">A Liquid Journey Through Jerez</p>
+    <div class="meta"><span>12.08</span><i></i><span>01.08</span></div>
+  </div>
+  <button class="down" type="button" id="down" aria-label="往下閱讀"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 9l7 7 7-7"/></svg></button>
+</div>
+<div class="wrap">
+  <section id="intro">
+    <div class="head rv"><span class="eyebrow">The Journey</span><h2 class="title">從海岸的白堊土<br>走到烈日下的黑金</h2></div>
+    <div class="prose">
+      <p class="lead rv">這一章，我們去赫雷斯。</p>
+      <p class="rv">從大西洋海風掠過的白色土壤出發，穿過酒窖裡那層活著的酒花，最後抵達陽光曝曬過的葡萄乾。三款以 Valdespino 入酒的調酒，是三個地理座標，也是三段時間。</p>
+      <p class="rv">三款調酒任選一款，搭配一份脆殼蘿蔔糕，優惠套餐價 NT$450。</p>
+    </div>
+    <figure class="ph wide rv"><img src="assets/img/bodega-cellar.jpg" alt="赫雷斯酒窖裡成排的雪莉酒桶" loading="lazy" width="1600" height="700"><figcaption>赫雷斯的酒窖：高挑的屋頂、白牆與成排的雪莉桶</figcaption></figure>
+    <div class="route-line rv"><b>FINO</b><i></i><b>ORIGEN</b><i></i><b>PX</b></div>
+  </section>
+  <section>
+    <div class="head rv"><img class="seal" src="assets/img/valdespino-seal.png" alt="Valdespino Jerez 徽章" width="236" height="234"><span class="eyebrow">The Bodega</span><h2 class="title">Valdespino</h2><p>赫雷斯最古老的酒莊之一，至今仍堅持單一葡萄園與橡木桶發酵。</p></div>
+    <figure class="ph rv"><img src="assets/img/bodega-facade.jpg" alt="酒廠外牆，山牆上寫著 JOSE ESTEVEZ、VALDESPINO 與 Inocente" loading="lazy" width="800" height="531"><figcaption>赫雷斯的酒廠外牆，山牆上寫著 Valdespino 與 Inocente</figcaption></figure>
+    <div class="facts rv" id="facts">
+      <div><b>1264</b><span>受封土地</span></div>
+      <div><b>135m</b><span>Macharnudo Alto</span></div>
+      <div><b>10</b><span>層育成桶</span></div>
+      <div><b>500L</b><span>橡木桶發酵</span></div>
+    </div>
+    <ul class="bodega-list">
+      <li class="rv"><span class="n">i</span><div><h3>七百年的酒窖</h3><p>家族的歷史可追溯到 1264 年受封的土地，自 1430 年起投入雪莉酒的釀造。</p></div></li>
+      <li class="rv"><span class="n">ii</span><div><h3>只用一塊葡萄園</h3><p>Fino Inocente 只用 Macharnudo Alto 的葡萄。這裡海拔約 135 公尺，是赫雷斯經典葡萄園中最高的一塊。</p></div></li>
+      <li class="rv"><span class="n">iii</span><div><h3>堅持在木桶裡發酵</h3><p>多數酒廠用不鏽鋼槽發酵，Inocente 至今仍在橡木桶中以原生酵母發酵，是現存唯一這樣做的 Fino。</p></div></li>
+      <li class="rv"><span class="n">iv</span><div><h3>麥卡倫雪莉桶的源頭</h3><p>2023 年起，麥卡倫母公司與 Valdespino 所屬的 Grupo Estévez 合資，用 Valdespino 的雪莉酒為麥卡倫的橡木桶潤桶。</p></div></li>
+    </ul>
+  </section>
+  <div class="next-wrap rv"><span class="glowline"><button class="btn-next" type="button" data-go="terroir"><small>NEXT · II</small><span class="zh">風土</span><svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.4"><path class="ln" d="M1 8h36"/><path d="M30 2l7 6-7 6"/></svg></button></span></div>
+  <section aria-labelledby="reserve1">
+    <div class="head rv"><span class="eyebrow">Reservation</span><h2 class="title" id="reserve1">活動須知</h2></div>
+    <div class="cta rv"></div>
+    <ul class="rules rv" data-rules></ul>
+  </section>
+</div>
+</article>
+
+<!-- ===== II 風土 ===== -->
+<article class="page" id="p-terroir" data-title="風土" data-num="II" hidden>
+<div class="wrap">
+  <div class="chap rv"><span class="num">II</span><span class="eyebrow">Chapter II · Terroir</span><h2>風土</h2><p>雪莉酒只能在這一小塊土地上誕生。</p></div>
+  <section aria-labelledby="mapH">
+    <div class="head rv"><span class="eyebrow">The Sherry Triangle</span><h2 class="title" id="mapH">雪莉金三角</h2><p>點一下地圖上的地點。</p></div>
+    <div class="map rv">
+      <svg viewBox="0 0 340 300" role="img" aria-label="雪莉金三角地圖：赫雷斯、聖盧卡爾、聖瑪利亞港與 Macharnudo 葡萄園">
+        <rect class="sea" x="0" y="0" width="340" height="300"/>
+        <path class="land" d="M70,0 L340,0 L340,300 L150,300 C140,270 118,262 104,246 C92,232 98,214 88,200 C78,186 62,182 58,166 C54,150 66,138 64,122 C62,104 46,96 50,78 C54,60 70,52 66,34 C64,22 62,10 70,0 Z"/>
+        <path class="river" d="M340,40 C300,46 270,30 240,38 C200,48 170,40 140,52 C116,62 98,70 74,74"/>
+        <text class="lbl" x="18" y="160">ATLANTIC</text>
+        <text class="lbl" x="230" y="30">GUADALQUIVIR</text>
+        <polygon class="tri" points="86,86 230,150 116,226"/>
+        <g class="pin" data-k="sanlucar" transform="translate(86 86)"><circle class="r" r="5"/><circle class="d" r="4"/><text x="9" y="-6">聖盧卡爾</text></g>
+        <g class="pin" data-k="jerez" transform="translate(230 150)"><circle class="r" r="5"/><circle class="d" r="4"/><text x="9" y="4">赫雷斯</text></g>
+        <g class="pin" data-k="puerto" transform="translate(116 226)"><circle class="r" r="5"/><circle class="d" r="4"/><text x="9" y="4">聖瑪利亞港</text></g>
+        <g class="pin" data-k="macharnudo" transform="translate(196 104)"><circle class="r" r="5"/><circle class="d" r="4"/><text x="9" y="-6">Macharnudo</text></g>
+        <text class="east" x="262" y="214">內陸 →</text>
+        <text class="east" x="262" y="228">PX 的陽光</text>
+      </svg>
+    </div>
+    <div class="map-note rv" id="mapNote" aria-live="polite"></div>
+  </section>
+  <section aria-labelledby="soilH">
+    <div class="head rv"><span class="eyebrow">Albariza</span><h2 class="title" id="soilH">白堊土</h2><p>赫雷斯最好的葡萄園，都長在這種白得發亮的土上。</p></div>
+    <figure class="ph rv"><img src="assets/img/albariza-soil.jpg" alt="龜裂的白色白堊土與葡萄老藤" loading="lazy" width="1024" height="640"><figcaption>白堊土（Albariza）：夏天表面曬到龜裂，底下仍存著冬天的雨水</figcaption></figure>
+    <div class="soil-facts">
+      <div class="rv"><b>白</b><span>反射南方的烈日，讓葡萄慢慢熟成</span></div>
+      <div class="rv" style="--d:.1s"><b>吸水</b><span>像海綿一樣把冬雨存起來，撐過乾熱的夏天</span></div>
+      <div class="rv" style="--d:.2s"><b>貧瘠</b><span>養分不多，葡萄串小而集中</span></div>
+    </div>
+  </section>
+  <section aria-labelledby="waysH">
+    <div class="head rv"><span class="eyebrow">Three Ways of Time</span><h2 class="title" id="waysH">時間的三種走法</h2><p>同樣是雪莉，走哪一條路，決定了它最後的顏色。</p></div>
+    <figure class="ph rv"><img src="assets/img/flor.jpg" alt="切開的酒桶，酒面上浮著一層白色的酒花" loading="lazy" width="800" height="600"><figcaption>切開的展示桶：酒面上那層白色的就是酒花（Flor），Fino 就在它底下熟成</figcaption></figure>
+    <div class="ways">
+      <div class="way rv"><div class="ic"><svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="40" rx="30" ry="24"/><path d="M14 36h52" stroke-dasharray="2 3"/><g class="flor-bub"><circle cx="24" cy="33" r="2.4"/><circle cx="32" cy="32" r="3"/><circle cx="41" cy="33" r="2.2"/><circle cx="49" cy="32" r="2.8"/><circle cx="57" cy="33" r="2"/></g><path d="M20 48h40M24 56h32" opacity=".5"/></svg></div><span class="eyebrow">Biological</span><h3>酒花之下</h3><p>酒面浮著一層活酵母，隔絕空氣，酒保持淡金與鮮爽。</p><div class="to"><small>STATION I</small>Fino</div></div>
+      <div class="way rv" style="--d:.12s"><div class="ic"><svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="40" rx="30" ry="24"/><path d="M12 40h56"/><path d="M22 30c4-3 8 3 12 0s8 3 12 0 8 3 12 0" opacity=".6"/><path d="M20 50h40M26 57h28" opacity=".5"/></svg></div><span class="eyebrow">Oxidative</span><h3>與空氣相處</h3><p>沒有酒花保護，酒慢慢與空氣作用，變成琥珀色、帶堅果香。</p><div class="to"><small>STATION II</small>Origen</div></div>
+      <div class="way rv" style="--d:.24s"><div class="ic"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="22" r="8"/><path d="M40 6v4M40 34v4M24 22h-4M60 22h-4M29 11l3 3M51 11l-3 3" opacity=".7"/><path d="M12 62h56" /><circle cx="28" cy="56" r="4"/><circle cx="36" cy="56" r="4"/><circle cx="32" cy="50" r="4"/><circle cx="48" cy="56" r="4"/><circle cx="56" cy="56" r="4"/><circle cx="52" cy="50" r="4"/></svg></div><span class="eyebrow">Soleo</span><h3>曬在陽光下</h3><p>葡萄採收後攤在日光下曝曬，水分蒸發、糖分濃縮成葡萄乾。</p><div class="to"><small>STATION III</small>PX</div></div>
+    </div>
+  </section>
+  <section aria-labelledby="solH">
+    <div class="head rv"><span class="eyebrow">The Solera</span><h2 class="title" id="solH">時光階梯</h2><p>雪莉酒不分年份，而是一層一層往下流。按下按鈕，自己操作一次。</p></div>
+    <div class="solera rv" id="solera"></div>
+    <div class="sol-out rv"><div><b id="solAge">4.0</b><span>最底層平均酒齡（年）</span></div><div><b id="solYear">0</b><span>已經過的年份</span></div></div>
+    <p class="sol-step" id="solStep">最底層叫 Solera，上面幾層叫 Criaderas（育成層）。每年只從最底層取出一部分裝瓶。</p>
+    <div class="sol-btns rv"><button class="btn" id="solGo" type="button">取酒 <small>SACA</small></button><button class="btn o" id="solReset" type="button">重來</button></div>
+  </section>
+  <div class="next-wrap rv"><span class="glowline"><button class="btn-next" type="button" data-go="flight"><small>NEXT · III</small><span class="zh">酒單</span><svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.4"><path class="ln" d="M1 8h36"/><path d="M30 2l7 6-7 6"/></svg></button></span></div>
+</div>
+</article>
+
+<!-- ===== III 酒單 ===== -->
+<article class="page" id="p-flight" data-title="酒單" data-num="III" hidden>
+<div class="wrap">
+  <div class="chap rv"><span class="num">III</span><span class="eyebrow">Chapter III · The Pairing</span><h2>酒單</h2><p>三款調酒，各自藏著一支 Valdespino，從輕盈走到濃郁。任選一款，搭配脆殼蘿蔔糕。</p></div>
+  <div class="deal rv">
+    <span class="deal-tag">優惠套餐 · PAIRING SET</span>
+    <div class="deal-price"><small>NT$</small><b>450</b></div>
+    <div class="deal-eq"><div><b>調酒 1 杯</b><small>三款任選</small></div><em>＋</em><div><b>脆殼蘿蔔糕</b><small>一份</small></div></div>
+  </div>
+  <section aria-label="三站酒單" style="padding-top:0">
+    <div class="route">
+      <article class="st rv" style="--sc:var(--fino)">
+        <span class="eyebrow">No. 1 · Fino</span>
+        <h3 class="cn">Floating Shadow</h3>
+        <p class="name">以 Valdespino Fino 入酒</p>
+        <div class="st-body">
+          <div class="bottle"><img src="assets/img/bottle-inocente.png" alt="Valdespino Fino 酒瓶" loading="lazy" width="230" height="900"></div>
+          <div>
+            <div class="ing-g"><span class="lab">基酒 BASE</span><ul class="ings"><li>No.3 London Dry Gin</li><li class="vd">Valdespino FINO</li></ul></div>
+            <div class="ing-g"><span class="lab">風味 FLAVOR</span><div class="chips"><span>Miso</span><span>Banana</span><span>Berries</span></div></div>
+          </div>
+        </div>
+      </article>
+      <article class="st rv" style="--sc:var(--origen)">
+        <span class="eyebrow">No. 2 · Vermouth</span>
+        <h3 class="cn">Field Notes: The Wild</h3>
+        <p class="name">以 Valdespino Vermouth Origen 入酒</p>
+        <div class="st-body">
+          <div class="bottle"><img src="assets/img/bottle-origen.png" alt="Valdespino Vermouth Origen 酒瓶" loading="lazy" width="230" height="900"></div>
+          <div>
+            <div class="ing-g"><span class="lab">基酒 BASE</span><ul class="ings"><li>The Macallan Double Cask 12 YO</li><li class="vd">Valdespino Vermouth Origen</li></ul></div>
+            <div class="ing-g"><span class="lab">風味 FLAVOR</span><div class="chips"><span>Mountain Pepper</span><span>Rose Geranium</span><span>Ceylon Black Tea</span></div></div>
+          </div>
+        </div>
+      </article>
+      <article class="st rv" style="--sc:var(--px-hi)">
+        <span class="eyebrow">No. 3 · PX</span>
+        <h3 class="cn">Ember</h3>
+        <p class="name">以 Valdespino PX 入酒</p>
+        <div class="st-body">
+          <div class="bottle"><img src="assets/img/bottle-candado.png" alt="Valdespino PX 酒瓶" loading="lazy" width="230" height="900"></div>
+          <div>
+            <div class="ing-g"><span class="lab">基酒 BASE</span><ul class="ings"><li>The Macallan Double Cask 12 YO</li><li class="vd">Valdespino PX</li></ul></div>
+            <div class="ing-g"><span class="lab">風味 FLAVOR</span><div class="chips"><span>Watermelon</span><span>Red Chili</span><span>Cocoa</span></div></div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="side rv"><span class="plus" aria-hidden="true">＋</span><div><span class="eyebrow">Paired With</span><h3>脆殼蘿蔔糕</h3><p>每份套餐附一份，與任一款調酒搭配。</p></div></div>
+    <div class="deal-recap rv"><span>任一款調酒 ＋ 脆殼蘿蔔糕</span><b><small>NT$</small>450</b></div>
+  </section>
+    <section aria-labelledby="reserve">
+    <div class="head rv"><span class="eyebrow">Reservation</span><h2 class="title" id="reserve">活動須知</h2></div>
+    <div class="cta rv"></div>
+    <ul class="rules rv" data-rules></ul>
+  </section>
+</div>
+</article>
+</main>
+
+<footer class="wrap">
+  <img src="assets/lacuna.png" alt="LACUNA">
+  <span class="warn">禁止酒駕</span>
+  <p>未滿十八歲禁止飲酒 · 飲酒過量，有害健康</p>
+  <p class="credit"><span>MUSIC</span><span>A Sensory Odyssey — Composed by Ken Yang</span></p>
+  <p class="credit"><span>PHOTO</span><span>酒瓶與酒廠照片：Valdespino／Grupo Estévez；葡萄園、酒窖、酒花照片：El Pantera；地圖地點照片：Anual、Diego Delso、Historiador jerezano（皆為 Wikimedia Commons，CC BY-SA）</span></p>
+</footer>
+<nav class="tabs" aria-label="章節"><div class="tabs-in" id="tabs"></div></nav>
+<audio id="bgm" src="assets/a-sensory-odyssey.mp3" loop preload="none" playsinline></audio>
+<div id="wipe" hidden aria-hidden="true"><video class="w-img" src="assets/video/hero.mp4" poster="assets/video/hero-poster.jpg" muted loop playsinline preload="auto" width="1000" height="800"></video><span class="w-num"></span><span class="w-title"></span></div>
+
+<script>
+/* ===== 店家設定：價格確認後填入 ===== */
+const BOOKING_URL="https://inline.app/booking/lacuna/reservation?utm_source=qrcode&utm_medium=event&utm_content=valdespino&brid=zFRDv8v6MyW87L4esi2ytw";
+const PHONE="0933-127-787";
+const MAP_URL="https://maps.app.goo.gl/GxdcCHVypViaqmpi6";
+const IG_URL="https://www.instagram.com/lacuna.tw/";
+const RULES=["期間限定：2026.12.08 – 2027.01.08，三款調酒任選一款，搭配脆殼蘿蔔糕一份，優惠套餐價 NT$450。",
+ "僅限年滿 18 歲顧客參加，現場可能核對證件。",
+ "LACUNA 保有活動內容調整之權利。"];
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- rules ---------- */
+(function(){
+  document.querySelectorAll('[data-rules]').forEach(ul=>ul.innerHTML=RULES.map(r=>`<li>${r}</li>`).join(''));
+})();
+
+/* ---------- hero photo ---------- */
+const HV=document.getElementById('heroImg'),WV=document.querySelector('#wipe .w-img');
+function playV(v){try{v.muted=true;const p=v.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+playV(HV);
+/* keep the wipe video in step with the hero so the transition is one continuous shot */
+function wipeVideoOn(){try{if(HV.readyState>0)WV.currentTime=HV.currentTime}catch(e){}playV(WV)}
+function wipeVideoOff(){try{WV.pause()}catch(e){}}
+/* pause the hero when the home page is hidden or the tab is in the background */
+new MutationObserver(()=>{if(document.getElementById('p-story').hidden)HV.pause();else playV(HV)}).observe(document.getElementById('p-story'),{attributes:true,attributeFilter:['hidden']});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){HV.pause();WV.pause()}else if(!document.getElementById('p-story').hidden)playV(HV)});
+document.addEventListener('touchstart',()=>{if(!document.getElementById('p-story').hidden&&HV.paused)playV(HV)},{once:true,passive:true});
+
+/* ---------- keep Chinese words on one line ---------- */
+const SEG=(window.Intl&&Intl.Segmenter)?new Intl.Segmenter('zh-Hant',{granularity:'word'}):null;
+const GLUE=/(白堊土|白堊層|赫雷斯|聖盧卡爾|聖瑪利亞港|瓜達爾基維爾河|大西洋|葡萄園|葡萄乾|佩德羅希梅內斯|麥卡倫|苦艾酒|橡木桶|原生酵母|活酵母|不鏽鋼槽|育成層|酒花|雪莉酒|雪莉桶|香料堅果|巡禮套組|通行證|琥珀色|無花果|黑棗|摩卡|鹹鮮|七百年|三站|集滿|蓋章|NT\$\s?\d+|\d+ ?(?:年|杯|公尺|層|次))/;
+const CLOSE=/^[，。、；：！？」』）》〉…—·,.;:!?)\]％%]+$/,OPEN=/^[「『（《〈(\[]+$/;
+function wrapWords(root){
+  if(!SEG||!root)return;
+  const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;
+    if(!p||p.closest('script,style,svg,input,textarea,canvas,.w,.hero h1,[data-nowrap]'))return NodeFilter.FILTER_REJECT;
+    return /[㐀-鿿]/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+  const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+  nodes.forEach(n=>{
+    const out=[],toks=[];let carry='';
+    n.nodeValue.split(GLUE).forEach((piece,k)=>{if(!piece)return;if(k%2)toks.push(piece);else for(const {segment:t} of SEG.segment(piece))toks.push(t)});
+    for(const t of toks){if(OPEN.test(t)){carry+=t;continue}if(out.length&&!carry&&CLOSE.test(t)){out[out.length-1]+=t;continue}out.push(carry+t);carry=''}
+    if(carry)out.push(carry);
+    const one=t=>/^[㐀-鿿][，。、；：！？」』）》…]*$/.test(t);
+    for(let i=out.length-1;i>0;i--){if(one(out[i])&&one(out[i-1])&&!/[，。、；：！？」』）》…]$/.test(out[i-1])&&(out[i-1]+out[i]).replace(/[，。、；：！？」』）》…]/g,'').length<=3){out[i-1]+=out[i];out.splice(i,1)}}
+    const f=document.createDocumentFragment();
+    out.forEach(t=>{if(/\s/.test(t)&&!/\S/.test(t)||[...t].length<2)f.appendChild(document.createTextNode(t));else{const sp=document.createElement('span');sp.className='w';sp.textContent=t;f.appendChild(sp)}});
+    if(/flex|grid/.test(getComputedStyle(n.parentElement).display)){const g=document.createElement('span');g.className='wg';g.appendChild(f);n.replaceWith(g)}else n.replaceWith(f);
+  });
+}
+
+/* ---------- map ---------- */
+const PLACES={
+  macharnudo:{img:'macharnudo',cap:'Macharnudo 的葡萄園，坡頂是 Macharnudo 古塔',e:'Pago Macharnudo · Station I',t:'Macharnudo Alto',p:'赫雷斯北邊的經典葡萄園，海拔約 135 公尺，是經典葡萄園中最高的一塊。Fino Inocente 的葡萄全部來自這裡的白堊土。'},
+  jerez:{img:'jerez',cap:'夜裡的赫雷斯主教座堂（Catedral de San Salvador）',e:'Jerez de la Frontera',t:'赫雷斯',p:'雪莉酒（Sherry）的名字就來自這座城。Valdespino 的酒窖在這裡，三站巡禮的起點也在這裡。'},
+  sanlucar:{img:'sanlucar',cap:'黃昏的 Bajo de Guía，瓜達爾基維爾河在這裡流進大西洋',e:'Sanlúcar de Barrameda',t:'聖盧卡爾',p:'位在瓜達爾基維爾河出海口，潮濕的海風讓酒花長得特別厚，是 Manzanilla 的故鄉。'},
+  puerto:{img:'puerto',cap:'聖馬可斯城堡（Castillo de San Marcos）',e:'El Puerto de Santa María',t:'聖瑪利亞港',p:'面向大西洋的港口，三座城連成的三角，就是雪莉酒唯一的法定產區。'}
+};
+function pick(k,quiet){
+  document.querySelectorAll('.map .pin').forEach(p=>p.classList.toggle('on',p.dataset.k===k));
+  const n=document.getElementById('mapNote'),d=PLACES[k];
+  n.innerHTML=`<figure class="mn-ph"><img src="assets/img/place-${d.img}.jpg" alt="${d.cap}" width="1280" height="800" decoding="async"><figcaption>${d.cap}</figcaption></figure><div class="mn-tx"><span class="eyebrow">${d.e}</span><h3>${d.t}</h3><p>${d.p}</p></div>`;wrapWords(n.querySelector('.mn-tx'));
+  const im=n.querySelector('img');im.onload=()=>im.classList.add('on');if(im.complete)im.classList.add('on');
+  if(!quiet){n.classList.remove('swap');void n.offsetWidth;n.classList.add('swap')}
+}
+document.querySelectorAll('.map .pin').forEach(p=>p.addEventListener('click',()=>pick(p.dataset.k)));
+pick('macharnudo',true);
+['sanlucar','jerez','puerto'].forEach(k=>{const i=new Image();i.src=`assets/img/place-${k}.jpg`});
+
+
+/* ---------- solera ---------- */
+const SOL={tiers:[['Criadera 3','第三層'],['Criadera 2','第二層'],['Criadera 1','第一層'],['Solera','最底層']],cols:[['#efe2a8','#c9a957'],['#e2bd6e','#b07a2c'],['#d39a4a','#8f5420'],['#b46b2c','#5a2a12']]};
+let solAges,solYear,solBusy=false;
+(function(){
+  const el=document.getElementById('solera');
+  el.innerHTML=SOL.tiers.map((t,i)=>`<div class="tier"><span class="tl"><b>${t[1]}</b>${t[0].toUpperCase()}</span><div class="casks">${[0,1,2].map(()=>`<div class="cask"><i style="--c1:${SOL.cols[i][0]};--c2:${SOL.cols[i][1]};--f:80%"></i></div>`).join('')}</div></div>${i<3?'<div class="flow"><span></span><span></span><span></span></div>':''}`).join('')+'<div class="flow" id="outFlow"><span></span><span></span><span></span></div>';
+})();
+function solReset(){solAges=[1,2,3,4];solYear=0;solShow();document.getElementById('solStep').textContent='最底層叫 Solera，上面幾層叫 Criaderas（育成層）。每年只從最底層取出一部分裝瓶。';document.querySelectorAll('.cask i').forEach(i=>i.style.setProperty('--f','80%'))}
+function solShow(){document.getElementById('solAge').textContent=solAges[3].toFixed(1);document.getElementById('solYear').textContent=solYear}
+function wait(ms){return new Promise(r=>setTimeout(r,ms))}
+async function solGo(){
+  if(solBusy)return;solBusy=true;const btn=document.getElementById('solGo');btn.disabled=true;
+  const tiers=[...document.querySelectorAll('.tier')],flows=[...document.querySelectorAll('.flow')],step=document.getElementById('solStep');
+  const setF=(i,v)=>tiers[i].querySelectorAll('.cask i').forEach(c=>c.style.setProperty('--f',v));
+  const drip=f=>{f.classList.remove('go');void f.offsetWidth;f.classList.add('go')};
+  const T=RM?0:1;
+  solAges=solAges.map(a=>a+1);solYear++;
+  step.textContent='① 從最底層的 Solera 取出約三分之一裝瓶。';setF(3,'53%');drip(flows[3]);await wait(1100*T);
+  for(let i=2;i>=0;i--){
+    step.textContent=`② 用上一層的酒，補滿下一層（${SOL.tiers[i][1]} → ${SOL.tiers[i+1][1]}）。`;
+    setF(i,'53%');drip(flows[i]);await wait(500*T);setF(i+1,'80%');await wait(650*T);
+    solAges[i+1]=solAges[i+1]*2/3+solAges[i]/3;
+  }
+  step.textContent='③ 最上層補進新酒。年輕的酒一路往下，和老酒慢慢融合。';solAges[0]=solAges[0]*2/3+1/3*1;setF(0,'80%');await wait(500*T);
+  solShow();
+  if(solYear>=3)step.textContent=`經過 ${solYear} 年，最底層的平均酒齡停在約 ${solAges[3].toFixed(1)} 年，而且每年的味道都一樣穩定。這就是雪莉酒不標年份的原因。`;
+  solBusy=false;btn.disabled=false;
+}
+document.getElementById('solGo').onclick=solGo;
+document.getElementById('solReset').onclick=()=>{if(!solBusy)solReset()};
+solReset();
+
+
+/* passport removed */
+/*PASSPORT_START
+const PKEY='lacuna-jerez-passport';
+const STAMPS=[{n:'I',t:'FLOATING SHADOW',ink:'#6d6430'},{n:'II',t:'FIELD NOTES · WILD',ink:'#8a4a1a'},{n:'III',t:'EMBER · PX · JEREZ',ink:'#5a1e14'}];
+let PS=store.get(PKEY)||{s:[0,0,0],r:[0,0,0],code:null,redeemed:null,name:''};
+(function(){
+  const tex=document.createElement('canvas');tex.width=600;tex.height=600;const x=tex.getContext('2d');
+  let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<5000;i++){x.fillStyle=`rgba(${rnd()<.5?'120,108,86':'255,252,244'},${rnd()*.22})`;x.fillRect(rnd()*600,rnd()*600,1+rnd()*2.5,1+rnd()*2)}
+  x.strokeStyle='rgba(120,108,86,.18)';x.lineWidth=1;for(let k=0;k<9;k++){x.beginPath();const y0=40+k*66;for(let X=0;X<=600;X+=10)x.lineTo(X,y0+Math.sin(X*.012+k)*14+Math.sin(X*.04+k*2)*4);x.stroke()}
+  document.getElementById('pass').style.setProperty('--tex',`url(${tex.toDataURL()})`);
+})();
+const holderEl=document.getElementById('holder');holderEl.value=PS.name||'';holderEl.addEventListener('input',()=>{PS.name=holderEl.value;store.set(PKEY,PS)});
+function stampSVG(st,i){
+  return `<svg class="stamp" viewBox="0 0 120 120" aria-hidden="true" style="color:${st.ink}"><defs><path id="sp${i}" d="M60 60 m-41 0 a41 41 0 1 1 82 0 a41 41 0 1 1 -82 0"/></defs>
+  <g fill="none" stroke="currentColor"><circle cx="60" cy="60" r="54" stroke-width="3"/><circle cx="60" cy="60" r="48" stroke-width="1"/><circle cx="60" cy="60" r="30" stroke-width="1.2"/></g>
+  <text font-family="Jost,sans-serif" font-size="9.5" letter-spacing="2.6" fill="currentColor"><textPath href="#sp${i}">${st.t} · VALDESPINO ·</textPath></text>
+  <text x="60" y="58" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="26" fill="currentColor">${st.n}</text>
+  <text x="60" y="74" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" letter-spacing="2" fill="currentColor">JEREZ</text></svg>`;
+}
+const slotsEl=document.getElementById('stamps');
+slotsEl.innerHTML=STAMPS.map((st,i)=>`<div class="slot" role="button" tabindex="0" data-i="${i}" aria-label="第 ${st.n} 款調酒印章"><span class="ring"></span><span class="ph"><b>${st.n}</b>COCKTAIL</span>${stampSVG(st,i)}</div>`).join('');
+function renderStamps(anim){
+  slotsEl.querySelectorAll('.slot').forEach((el,i)=>{
+    el.querySelector('svg').style.setProperty('--r',(PS.r[i]||0)+'deg');
+    const was=el.classList.contains('done');el.classList.toggle('done',!!PS.s[i]);
+    if(anim===i&&PS.s[i]&&!was){el.classList.add('thud');setTimeout(()=>el.classList.remove('thud'),700)}
+  });
+  const n=PS.s.filter(Boolean).length;
+  document.getElementById('passHelp').textContent=n>=3?'三款集滿，下方的兌換券已經解鎖。':`已集 ${n} / 3 章，由服務人員按住印章位置 1.5 秒蓋章`;
+  renderReward();
+}
+function vib(p){if(navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
+function stamp(i){if(PS.s[i])return;PS.s[i]=Date.now();PS.r[i]=Math.round(Math.random()*36-18);store.set(PKEY,PS);vib([15,30,40]);renderStamps(i)}
+function holdable(el,ms,onDone,onProg){
+  let t0=0,raf=0;
+  const stop=()=>{cancelAnimationFrame(raf);onProg(0)};
+  const tick=()=>{const p=Math.min(1,(performance.now()-t0)/ms);onProg(p);if(p>=1){onProg(0);onDone();return}raf=requestAnimationFrame(tick)};
+  el.addEventListener('pointerdown',e=>{e.preventDefault();t0=performance.now();tick()});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,stop));
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+}
+slotsEl.querySelectorAll('.slot').forEach(el=>{const i=+el.dataset.i;holdable(el,1500,()=>stamp(i),p=>el.style.setProperty('--p',PS.s[i]?0:p*100))});
+function renderReward(){
+  const box=document.getElementById('reward'),full=PS.s.every(Boolean),msg=document.getElementById('rewardMsg'),code=document.getElementById('rewardCode'),hold=document.getElementById('rewardHold');
+  const old=box.querySelector('.done-stamp');if(old)old.remove();
+  if(!full){box.className='reward locked';msg.textContent='集滿三章後解鎖';code.hidden=true;hold.hidden=true;return}
+  if(!PS.code){PS.code='JRZ-'+Math.random().toString(36).slice(2,7).toUpperCase();store.set(PKEY,PS)}
+  box.className='reward unlocked';code.hidden=false;code.textContent=PS.code;
+  if(PS.redeemed){hold.hidden=true;const d=new Date(PS.redeemed);msg.textContent=`已於 ${d.getMonth()+1}/${d.getDate()} 兌換，謝謝你走完這趟赫雷斯。`;const s=document.createElement('div');s.className='done-stamp';s.textContent='已兌換';box.appendChild(s)}
+  else if(Date.now()>EVENT_END){hold.hidden=true;msg.textContent='第二樂章已於 1/5 結束。'}
+  else{hold.hidden=false;msg.textContent='把這個畫面出示給吧檯，即可兌換一份。'}
+}
+const rh=document.getElementById('rewardHold');
+holdable(rh,2000,()=>{PS.redeemed=Date.now();store.set(PKEY,PS);vib([20,40,20]);renderReward()},p=>rh.querySelector('i').style.width=p*100+'%');
+renderStamps();
+PASSPORT_END*/
+
+/* ---------- reveal, scroll, progress ---------- */
+function countUp(){document.querySelectorAll('#facts b').forEach(b=>{const t=b.textContent,num=parseFloat(t),suf=t.replace(/[\d.]/g,'');if(isNaN(num)||RM)return;const t0=performance.now();const st=n=>{const p=Math.min(1,(n-t0)/1500);b.textContent=Math.round(num*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(st);else b.textContent=t};requestAnimationFrame(st)})}
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');if(e.target.id==='facts')countUp();io.unobserve(e.target)}),{rootMargin:'0px 0px -10% 0px'}):null;
+function armPage(pg,first){
+  const els=[...pg.querySelectorAll('.rv')],vh=innerHeight;
+  els.forEach(el=>{el.classList.remove('in');if(!RM&&(!first||el.getBoundingClientRect().top>vh*.92))el.classList.add('pre');else el.classList.remove('pre')});
+  if(io)els.forEach(el=>{io.unobserve(el);io.observe(el)});else els.forEach(el=>el.classList.add('in'));
+}
+(function(){
+  const prog=document.getElementById('prog'),hdr=document.getElementById('hdr'),hero=document.getElementById('heroImg');let ticking=false,heroReady=false;
+  setTimeout(()=>{heroReady=true;hero.style.animation='none';update()},2300);
+  document.getElementById('down').onclick=()=>document.getElementById('intro').scrollIntoView({behavior:RM?'auto':'smooth'});
+  function update(){ticking=false;const max=document.documentElement.scrollHeight-innerHeight,y=scrollY;
+    hdr.classList.toggle('solid',document.getElementById('p-story').hidden||y>40);
+    prog.style.transform=`scaleX(${max>0?Math.min(1,y/max):0})`;
+    if(!RM&&heroReady&&hero.offsetParent&&y<innerHeight*1.5)hero.style.transform=`translateY(${y*.25}px)`}
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+  addEventListener('resize',update);update();
+})();
+
+/* ---------- chalk dust ---------- */
+(function(){
+  if(RM)return;const c=document.getElementById('dust'),x=c.getContext('2d');let w,h,last=scrollY,vel=0;
+  function size(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0)}size();addEventListener('resize',size);
+  const sprite=col=>{const o=document.createElement('canvas');o.width=o.height=64;const g=o.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,`rgba(${col},1)`);r.addColorStop(.18,`rgba(${col},.7)`);r.addColorStop(1,`rgba(${col},0)`);g.fillStyle=r;g.fillRect(0,0,64,64);return o};
+  const spC=sprite('233,227,213'),spA=sprite('211,154,74');
+  const mk=any=>({x:Math.random()*w,y:any?Math.random()*h:h+10,r:.6+Math.random()*1.7,s:.12+Math.random()*.4,ph:Math.random()*6.28,a:.22+Math.random()*.5,warm:Math.random()<.35});
+  const ps=Array.from({length:36},()=>mk(true));
+  (function f(){const dy=scrollY-last;last=scrollY;vel=vel*.9+dy*.1;x.clearRect(0,0,w,h);
+    for(const p of ps){p.ph+=.012;p.y-=p.s+vel*.25*p.s;p.x+=Math.sin(p.ph)*.25;if(p.y<-10||p.y>h+20)Object.assign(p,mk(false),p.y<-10?{}:{y:-5});
+      const sz=p.r*9;x.globalAlpha=p.a*(.6+.4*Math.sin(p.ph*3));x.drawImage(p.warm?spA:spC,p.x-sz/2,p.y-sz/2,sz,sz)}
+    x.globalAlpha=1;requestAnimationFrame(f)})();
+})();
+
+/* ---------- pages ---------- */
+const PAGES=[{id:'story',el:'p-story'},{id:'terroir',el:'p-terroir'},{id:'flight',el:'p-flight'}];
+let cur=-1;const tabs=document.getElementById('tabs'),chapAt=document.getElementById('chapAt');
+tabs.innerHTML=PAGES.map(p=>{const pg=document.getElementById(p.el);return `<button type="button" data-go="${p.id}"><b>${pg.dataset.num}</b><span>${pg.dataset.title}</span></button>`}).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+function setPage(i,first){
+  PAGES.forEach((p,k)=>document.getElementById(p.el).hidden=k!==i);
+  tabs.querySelectorAll('button').forEach((b,k)=>{if(k===i)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  cur=i;chapAt.textContent=`${document.getElementById(PAGES[i].el).dataset.num} / III`;
+  try{history.replaceState(null,'','#'+PAGES[i].id)}catch(e){}
+  window.scrollTo(0,0);window.dispatchEvent(new Event('resize'));armPage(document.getElementById(PAGES[i].el),first);window.dispatchEvent(new Event('scroll'));
+}
+function go(id){
+  const i=PAGES.findIndex(p=>p.id===id);if(i<0||i===cur)return;
+  if(RM){setPage(i);return}
+  const w=document.getElementById('wipe'),pg=document.getElementById(PAGES[i].el);
+  w.querySelector('.w-num').textContent='CHAPTER '+pg.dataset.num;w.querySelector('.w-title').textContent=pg.dataset.title;
+  w.hidden=false;wipeVideoOn();void w.offsetWidth;w.classList.add('on');
+  if(id==='story'){morphHome(w,i);return}
+  setTimeout(()=>{setPage(i);setTimeout(()=>{w.classList.remove('on');setTimeout(()=>{if(!w.classList.contains('on')){w.hidden=true;wipeVideoOff()}},500)},420)},480);
+}
+function morphHome(w,i){
+  const img=w.querySelector('.w-img'),txt=[w.querySelector('.w-num'),w.querySelector('.w-title')];
+  setTimeout(()=>{
+    setPage(i);const hero=document.getElementById('heroImg');hero.style.transform='none';
+    const r=document.querySelector('.hero-photo').getBoundingClientRect(),r0=img.getBoundingClientRect();
+    img.style.transition='none';Object.assign(img.style,{margin:'0',right:'auto',left:r0.left+'px',width:r0.width+'px',top:r0.top+'px',height:r0.height+'px',transform:'none',opacity:'1'});
+    void img.offsetWidth;const E='cubic-bezier(.65,0,.25,1)';
+    img.style.transition=`top .75s ${E},left .75s ${E},width .75s ${E},height .75s ${E}`;
+    Object.assign(img.style,{top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px'});
+    txt.forEach(t=>{t.style.transition='opacity .35s,transform .5s';t.style.opacity='0';t.style.transform='translateY(20px)'});
+    setTimeout(()=>{w.style.transition='opacity .45s';w.style.opacity='0';
+      setTimeout(()=>{try{HV.currentTime=WV.currentTime}catch(e){}playV(HV);w.hidden=true;wipeVideoOff();w.classList.remove('on');w.style.transition='';w.style.opacity='';
+        ['transition','height','transform','opacity','top','left','right','width','margin'].forEach(k=>img.style[k]='');
+        txt.forEach(t=>{t.style.transition='';t.style.opacity='';t.style.transform=''})},460)},780);
+  },480);
+}
+PAGES.forEach((p,i)=>{if(!i)return;const pg=document.getElementById(p.el),pv=PAGES[i-1],pp=document.getElementById(pv.el),w=document.createElement('div');w.className='prev-wrap rv';w.innerHTML=`<button class="btn-prev" type="button" data-go="${pv.id}"><svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M39 8H3"/><path d="M10 2L3 8l7 6"/></svg><span><small>BACK · ${pp.dataset.num}</small><b class="zh">回到${pp.dataset.title}</b></span></button>`;pg.querySelector('.wrap').appendChild(w)});
+wrapWords(document.getElementById('pages'));wrapWords(document.querySelector('footer'));
+(function(){const h=(location.hash||'').slice(1),i=Math.max(0,PAGES.findIndex(p=>p.id===h));setPage(i,true)})();
+
+/* ---------- background music ---------- */
+(function(){
+  const a=document.getElementById('bgm'),btn=document.getElementById('bgmBtn');let on=false,off=false,fadeT=0;
+  try{off=localStorage.getItem('lacuna-bgm')==='off'}catch(e){}
+  const remember=v=>{try{localStorage.setItem('lacuna-bgm',v)}catch(e){}};
+  function fade(to,ms,done){clearInterval(fadeT);const from=a.volume,t0=performance.now();fadeT=setInterval(()=>{const p=Math.min(1,(performance.now()-t0)/ms);try{a.volume=from+(to-from)*p}catch(e){}if(p>=1){clearInterval(fadeT);done&&done()}},40)}
+  const ui=()=>{btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',on?'暫停背景音樂':'播放背景音樂')};
+  function play(){try{a.volume=0}catch(e){}const p=a.play();on=true;ui();fade(.8,2200);if(p&&p.catch)p.catch(()=>{on=false;ui()})}
+  function pause(){on=false;ui();fade(0,600,()=>{if(!on)a.pause()})}
+  btn.addEventListener('click',e=>{e.stopPropagation();if(on){pause();remember('off')}else{play();remember('on')}});
+  function first(e){document.removeEventListener('click',first,true);document.removeEventListener('touchend',first,true);if(off||on||btn.contains(e.target))return;play()}
+  document.addEventListener('click',first,true);document.addEventListener('touchend',first,true);
+  let wasOn=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){wasOn=on;if(on){a.pause();on=false;ui()}}else if(wasOn)play()});
+})();
+
+/* ---------- reservation ---------- */
+(function(){
+  const html=`<a href="${BOOKING_URL}" target="_blank" rel="noopener"><b>線上訂位</b><small>INLINE</small></a><a href="tel:${PHONE.replace(/-/g,'')}"><b>電話預約</b><small>${PHONE}</small></a><a href="${MAP_URL}" target="_blank" rel="noopener"><b>導航</b><small>GOOGLE MAPS</small></a><a href="${IG_URL}" target="_blank" rel="noopener"><b>Instagram</b><small>@LACUNA.TW</small></a>`;
+  document.querySelectorAll('.cta').forEach(el=>{el.innerHTML=html});
+})();
+</script>
+</body>
+</html>
