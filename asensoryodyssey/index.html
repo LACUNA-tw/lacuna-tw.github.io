@@ -52,6 +52,10 @@ a.mv:hover .go svg{transform:translateX(5px)}
 .mv.soon .ph{display:grid;place-items:center;aspect-ratio:auto;height:92px}
 .mv.soon .ph::after{display:none}
 .mv.soon .ph .big{font-family:var(--f-it);font-style:italic;font-size:30px;color:var(--slate)}
+.partners{border-top:1px solid var(--line);padding:36px 0 36px;margin-top:-16px;display:grid;gap:22px;justify-items:center}
+.partners .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:22px 24px}
+.partners img{height:auto;opacity:.78}
+.partners .l-mac{width:96px}.partners .l-hp{width:56px}.partners .l-vd{width:104px}.partners .l-n3{width:26px}
 footer{border-top:1px solid var(--line);padding:36px 0 calc(48px + env(safe-area-inset-bottom,0px));text-align:center;display:grid;gap:10px;justify-items:center}
 footer .warn{font-size:14px;letter-spacing:.34em}
 footer p{font-size:11.5px;color:var(--mute);letter-spacing:.06em}
@@ -97,6 +101,16 @@ footer a.ig:hover{box-shadow:inset 0 0 0 1px var(--amber)}
       <div class="tx"><h2>敬請期待</h2></div>
     </div>
   </main>
+
+  <section class="partners" aria-label="合作品牌">
+    <span class="eyebrow">In Collaboration With</span>
+    <div class="row">
+      <img class="l-mac" src="logos/macallan.png" alt="The Macallan">
+      <img class="l-hp" src="logos/highland-park.png" alt="Highland Park">
+      <img class="l-vd" src="logos/valdespino.png" alt="Valdespino">
+      <img class="l-n3" src="logos/no3.png" alt="No.3 London Dry Gin">
+    </div>
+  </section>
 
   <footer>
     <a class="ig" href="https://www.instagram.com/lacuna.tw/" target="_blank" rel="noopener">INSTAGRAM · @LACUNA.TW</a>
