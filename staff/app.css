@@ -57,6 +57,8 @@ textarea:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
 .steps{margin-top:12px}.method{margin-top:12px;font-size:17px;max-width:42em;white-space:pre-line}
 @media(max-width:520px){.facts dd{font-size:27px}.form{grid-template-columns:1fr}.chips .end{margin-left:0}.steps li:has(b){grid-template-columns:1fr auto}}
 .it:not(:has(.r)){grid-template-columns:minmax(0,1fr)}
+/* 手機上酒款一列兩支 */
+@media(max-width:699px){.duo{grid-template-columns:repeat(2,minmax(0,1fr))}.duo .it{padding:14px;align-content:center}}
 
 /* 登入與目前是誰 */
 .gate .tabs,.gate main{display:none}.gate .hero{min-height:min(70vh,460px);margin-top:4vh}
