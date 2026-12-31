@@ -147,10 +147,12 @@ addEventListener('popstate',()=>{const h=fromHash()||{tab:'mix',id:null};go(h,fa
 function adminH(){return `<section class="card"><h2>同仁名單</h2><p class="mute" style="margin-top:4px">名單上的 Gmail 才進得來。停用後就看不到配方，過去的修改紀錄會保留。</p><div style="margin-top:8px">${staff.map(p=>`<div class="log"><div><p>${esc(p.name)}${p.owner?'（管理者）':p.active?'':'（已停用）'}</p><small>${esc(p.id)}</small></div>${p.owner?'':`<button class="alt" data-toggle="${esc(p.id)}">${p.active?'停用':'恢復'}</button>`}</div>`).join('')}</div>
  <div class="form"><label>名字<input class="field" id="s-name" autocomplete="off"></label><label>Gmail<input class="field" id="s-mail" type="email" autocomplete="off" autocapitalize="none"></label></div><button class="go" data-addstaff>加入名單</button></section>
  <section class="card"><h2>備份</h2><p class="mute" style="margin:4px 0 12px">Excel 檔用來看和列印，完整備份檔可以在下面匯入。</p><div class="bar"><button class="alt" data-csv>下載 Excel 可開的表</button><button class="alt" data-json>下載完整備份</button></div></section>
- <section class="card"><h2>匯入配方</h2><p class="mute" style="margin:4px 0 12px">只會補上還沒有的配方，不會蓋掉已經改過的。</p><input class="field" id="seed" type="file" accept=".json,application/json" aria-label="選擇備份檔" style="padding:9px 12px"></section>`}
+ <section class="card"><h2>匯入配方</h2><p class="mute" style="margin:4px 0 12px">補上還沒有的配方，並更新從沒人改過的。有人改過的不會動。</p><input class="field" id="seed" type="file" accept=".json,application/json" aria-label="選擇備份檔" style="padding:9px 12px"></section>`}
 const dl=(name,text,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 const day=()=>{const d=new Date();return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`};
 const strip=o=>{const n=clone(o);for(const k of ['rev','lid','at','by'])delete n[k];return n};
+const sorted=v=>Array.isArray(v)?v.map(sorted):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,sorted(v[k])])):v;
+const canon=o=>JSON.stringify(sorted(strip(o)));
 const cell=v=>{let t=String(v??'');if(typeof v!=='number'&&/^[=+\-@\t]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
 document.addEventListener('click',ev=>{const d=ev.target.closest('button')?.dataset;if(!d)return;
  if('addstaff' in d)once(async()=>{const n=$('#s-name').value.trim(),m=$('#s-mail').value.trim().toLowerCase();
@@ -163,7 +165,10 @@ document.addEventListener('click',ev=>{const d=ev.target.closest('button')?.data
  else if('logout' in d)F.logout();
  else if('login' in d)once(async()=>{const sh=$('#shared').checked;ls.set('shared',sh);try{await F.login(sh)}catch(e){const c=e?.code||'';if(!/closed-by-user|cancelled/.test(c))$('#loginErr').textContent=c.includes('popup-blocked')?'瀏覽器擋住了登入視窗，請允許彈出視窗再按一次。':c.includes('unauthorized-domain')?'這個網址還沒加進 Firebase 的授權網域，請通知管理者。':c.includes('network')?'連不上網路，請再試一次。':'登入沒有成功，請再按一次。'}});
 });
-document.addEventListener('change',ev=>{if(ev.target.id!=='seed'||!ev.target.files[0])return;const f=ev.target.files[0];once(async()=>{let j;try{j=JSON.parse(await f.text());if(!Array.isArray(j.drinks)||!Array.isArray(j.preps)||![...j.drinks,...j.preps].every(x=>/^[a-z0-9]+$/.test(x.id)&&x.name&&Array.isArray(x.rows||x.items)))throw 0}catch{toast('這不是備料的備份檔');return}toast('匯入中');const n=await F.seed(j);toast(n?`已匯入 ${n} 項`:'都已經有了，沒有新的要匯入')})});
+document.addEventListener('change',ev=>{if(ev.target.id!=='seed'||!ev.target.files[0])return;const f=ev.target.files[0];once(async()=>{let j;try{j=JSON.parse(await f.text());if(!Array.isArray(j.drinks)||!Array.isArray(j.preps)||![...j.drinks,...j.preps].every(x=>/^[a-z0-9]+$/.test(x.id)&&x.name&&Array.isArray(x.rows||x.items)))throw 0}catch{toast('這不是備料的備份檔');return}toast('匯入中');const now=new Map([...drinks,...preps].map(o=>[o.id,o])),n=await F.seed(j);let up=0,kept=0;
+ for(const x of [...j.drinks,...j.preps]){const o=now.get(x.id);if(!o||canon(o)===canon(x))continue;if(o.rev){kept++;continue}
+  const ch=C.diff(o,x),d=isD(x.id);await F.commit(d?'prep_drinks':'prep_items',x.id,{...strip(x),by:who},0,'l'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),{who,ref:x.id,name:x.name,changes:['匯入新版',...ch],before:strip(o)});up++}
+ toast([n&&`新增 ${n} 項`,up&&`更新 ${up} 項`,kept&&`${kept} 項有人改過，沒有動`].filter(Boolean).join('，')||'內容都一樣，不用更新')})});
 
 /* 登入 */
 function gate(h){document.body.classList.add('gate');$('#main').innerHTML='';$('#head').innerHTML=h}

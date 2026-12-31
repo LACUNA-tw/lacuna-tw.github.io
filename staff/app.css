@@ -62,4 +62,4 @@ textarea:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
 .gate .tabs,.gate main{display:none}.gate .hero{min-height:min(70vh,460px);margin-top:4vh}
 #sync b{font-weight:500;font-size:15px;margin-left:6px}.swap{min-height:44px;padding:0 10px;border:0;background:none;color:#fff;font-size:15px;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:420px){.tabs button{font-size:15px}}
-#sync #net{font:13px/1.5 inherit;font-family:inherit;font-weight:400;letter-spacing:0;margin:0}
+#sync #net{font-size:13px;line-height:1.5;font-family:inherit;font-weight:400;letter-spacing:0;margin:0}
