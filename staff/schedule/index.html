@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>LACUNA 班表</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#141c20">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css?v=9362ac09">
+</head>
+<body class="gate">
+<header class="hero" id="hero">
+  <div class="reed" aria-hidden="true"></div>
+  <div class="top"><h1><span>LACUNA</span> 班表</h1><p id="sync" role="status">讀取中</p></div>
+  <div id="heroBody"></div>
+</header>
+<nav class="tabs" role="tablist" aria-label="班表功能">
+  <button role="tab" id="t-plan" data-tab="plan" aria-controls="main">班表</button>
+  <button role="tab" id="t-off" data-tab="off" aria-controls="main">休假</button>
+  <button role="tab" id="t-log" data-tab="log" aria-controls="main">紀錄</button>
+  <button role="tab" id="t-set" data-tab="set" aria-controls="main" hidden>設定</button>
+</nav>
+<main id="main"></main>
+<dialog id="sheet" aria-label="編輯"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/rules.js?v=90e7bdb6"></script>
+<script src="js/schedule.js?v=c14ae60d"></script>
+<script src="js/leave.js?v=d8f92617"></script>
+<script src="js/log.js?v=5a3f94a2"></script>
+<script src="js/fire.js?v=04f4ac17"></script>
+<script src="js/store.js?v=d2a909b5"></script>
+<script src="js/app.js?v=29d93f53"></script>
+</body>
+</html>
