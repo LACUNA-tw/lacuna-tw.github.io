@@ -59,6 +59,8 @@ textarea:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
 .it:not(:has(.r)){grid-template-columns:minmax(0,1fr)}
 /* 手機上酒款一列兩支 */
 @media(max-width:699px){.duo{grid-template-columns:repeat(2,minmax(0,1fr))}.duo .it{padding:14px;align-content:center}}
+/* 用滴的材料：換色，免得看成 g */
+.qt.dr b{color:var(--amber-ink)}.qt.dr span{color:var(--amber-ink);font-size:18px;font-weight:600}.qt.dr small{display:block;font-size:15px;color:var(--ink);margin-top:2px}
 
 /* 登入與目前是誰 */
 .gate .tabs,.gate main{display:none}.gate .hero{min-height:min(70vh,460px);margin-top:4vh}

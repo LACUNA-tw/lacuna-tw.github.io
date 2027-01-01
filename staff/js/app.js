@@ -43,8 +43,11 @@ function head(){
 }
 
 /* 內容 */
-const qty=(v,u)=>`<div class="qt"><b>${fmt(v)}</b><span>${esc(u)}</span></div>`;
-const rowH=(d,s,n)=>r=>{const on=!!s.ticks[r.k];return `<div class="row ${on?'done':''}"><button class="tick" role="checkbox" aria-checked="${on}" aria-label="${esc(r.n)} 已加入" data-tick="${esc(r.k)}"></button><div>${linkOf(r.n)?`<button class="nm" data-open="${linkOf(r.n).id}">${esc(r.n)}</button>`:`<div class="nm">${esc(r.n)}</div>`}<div class="per">一份 ${fmt(+r.q||0)} ${esc(r.u)}${r.note?'，'+esc(r.note):''}</div></div>${qty((+r.q||0)*n,r.u)}</div>`};
+/* 滴數換算：備註裡寫過「100滴≈幾 g」的材料才換算，沒秤過的不猜 */
+const isDrop=u=>u==='drop'||u==='滴';
+const dropG=r=>{for(const x of [r,...[...drinks].sort((a,b)=>!!a.archived-!!b.archived).flatMap(d=>d.rows).filter(x=>x.n===r.n)]){const m=String(x.note||'').match(/100\s*(?:滴|drop)\s*[≈約=＝]\s*(\d+(?:\.\d+)?)\s*g/i);if(m&&+m[1]>0)return m[1]/100}return 0};
+const qty=(v,u,r)=>{const g=r&&isDrop(u)?v*dropG(r):0;return `<div class="qt${isDrop(u)?' dr':''}"><b>${fmt(v)}</b><span>${esc(u)}</span>${g?`<small>約 ${g>=1?g.toFixed(1):g.toFixed(2)} g</small>`:''}</div>`};
+const rowH=(d,s,n)=>r=>{const on=!!s.ticks[r.k];return `<div class="row ${on?'done':''}"><button class="tick" role="checkbox" aria-checked="${on}" aria-label="${esc(r.n)} 已加入" data-tick="${esc(r.k)}"></button><div>${linkOf(r.n)?`<button class="nm" data-open="${linkOf(r.n).id}">${esc(r.n)}</button>`:`<div class="nm">${esc(r.n)}</div>`}<div class="per">一份 ${fmt(+r.q||0)} ${esc(r.u)}${r.note?'，'+esc(r.note):''}</div></div>${qty((+r.q||0)*n,r.u,r)}</div>`};
 const rowsH=d=>{const s=sess(d);return main(d.rows).map(rowH(d,s,C.count(d,s))).join('')};
 const liqRows=p=>p.items.map(r=>`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="nm">${esc(r.n)}</div><div class="per">總液體 × ${fmt(r.q)}${r.note?'，'+esc(r.note):''}</div></div>${qty(r.q*(S.liq||p.ratio),'g')}</div>`).join('');
 /* 酒款卡片只放中英文名稱，份量和材料點進去看；英文名可在編輯頁填，或直接寫在中文名後面 */
@@ -71,7 +74,7 @@ function viewH(o){const hist=log.filter(l=>l.ref===o.id);
  if(isD(o.id)){const af=o.rows.filter(r=>r.after),sv=preps.find(p=>p.section==='出杯'&&!p.archived&&p.name===o.name);
   return `<section class="card"><div class="hd"><h2>材料</h2><div class="bar"><button class="txt" data-clear>清除勾選</button><button class="alt" data-edit>編輯配方</button></div></div><div id="rows">${rowsH(o)}</div>${af.map(r=>`<p class="after"><strong>出單後加</strong> ${esc(r.n)}，一杯 ${fmt(r.q)} ${esc(r.u)}</p>`).join('')}${sv?`<p class="after"><strong>出杯</strong> ${esc(sv.items.map(r=>r.n+(r.q==null?'':' '+C.fmt(r.q)+' '+r.u)).join('、'))}。${esc(sv.method)}</p>`:''}</section>${usedH(o)}${logBox(hist,'這份配方的修改紀錄')}`}
  const m=o.method||'',t=m.match(/(\d+)°C\s*\/\s*(\d+)\s*(?:min|分鐘)/),b=(o.note||'').match(/水浴鍋\s*(\d+)°C/),rest=m.replace(/^舒肥\s*\d+°C\s*\/\s*\d+\s*(?:min|分鐘)[，。]?/,'');
- return `<section class="card"><div class="hd"><h2>材料</h2><button class="alt" data-edit>編輯做法</button></div><div id="rows">${o.ratio?liqRows(o):o.items.map(r=>`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><div>${linkOf(r.n)&&linkOf(r.n).id!==o.id?`<button class="nm" data-open="${linkOf(r.n).id}">${esc(r.n)}</button>`:`<div class="nm">${esc(r.n)}</div>`}${r.note?`<div class="per">${esc(r.note)}</div>`:''}</div>${r.q==null?`<div class="qt"><small>${S.x>1?'× '+S.x:'適量'}</small></div>`:qty(r.q*S.x,r.u)}</div>`).join('')}</div></section>
+ return `<section class="card"><div class="hd"><h2>材料</h2><button class="alt" data-edit>編輯做法</button></div><div id="rows">${o.ratio?liqRows(o):o.items.map(r=>`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><div>${linkOf(r.n)&&linkOf(r.n).id!==o.id?`<button class="nm" data-open="${linkOf(r.n).id}">${esc(r.n)}</button>`:`<div class="nm">${esc(r.n)}</div>`}${r.note?`<div class="per">${esc(r.note)}</div>`:''}</div>${r.q==null?`<div class="qt"><small>${S.x>1?'× '+S.x:'適量'}</small></div>`:qty(r.q*S.x,r.u,r)}</div>`).join('')}</div></section>
  ${m?`<section class="card"><h2>做法</h2>${t?`<ol class="steps"><li><h3>舒肥溫度</h3><b>${t[1]}°C</b></li><li><h3>舒肥時間</h3><b>${t[2]} 分</b></li>${b?`<li><h3>蒸餾水浴鍋</h3><b>${b[1]}°C</b></li>`:''}</ol>`:''}${rest?`<p class="method">${esc(rest)}</p>`:''}</section>`:''}
  ${usedH(o)}${logBox(hist,'這項備料的修改紀錄')}`}
 function editH(){const e=S.edit,d=isD(e.id),k=d?'rows':'items',opt=(l,v)=>[...new Set([...l,v||''])].map(u=>`<option value="${esc(u)}" ${u===(v||'')?'selected':''}>${esc(u||'無')}</option>`).join('');
