@@ -8,9 +8,12 @@
   /* 青壤照店裡的表固定份數，不用總量換算（老闆 2027-01-01 決定；三包由五包、七包等比推） */
   const FIXED = { d06: { 3: 24, 5: 40, 7: 55 } };
   const forPacks = (d, p) => FIXED[d.id]?.[p] || Math.max(1, Math.ceil((p * PACK) / portion(d) - 0.15));
-  const forServes = (d, c) => Math.max(1, Math.ceil((c * SERVE) / portion(d) - 1e-9));
+  /* 一份就是一杯的酒：LACUNA Mary 一杯＝番茄汁 180＋酒液 90，不用 90 ml 換算 */
+  const WHOLE = { d15: true };
+  const cup = (d) => (WHOLE[d.id] ? portion(d) : SERVE);
+  const forServes = (d, c) => Math.max(1, Math.ceil((c * cup(d)) / portion(d) - 1e-9));
   const count = (d, s) => (s.by === "pack" ? forPacks(d, s.v) : s.by === "out" ? forServes(d, s.v) : Math.max(1, s.v));
-  const serves = (d, s) => (s.by === "out" ? s.v : Math.floor((count(d, s) * portion(d)) / SERVE + 0.02));
+  const serves = (d, s) => (s.by === "out" ? s.v : Math.floor((count(d, s) * portion(d)) / cup(d) + 0.02));
   const start = (d) => (d.mode === "pack" ? { by: "pack", v: 5 } : { by: "n", v: d.batch || 1 });
   const fmt = (n) => (Math.round(n * 1000) / 1000).toLocaleString("en-US", { maximumFractionDigits: Math.abs(n) >= 10 ? 2 : 3 });
   const same = (a, b) => JSON.stringify(a ?? "") === JSON.stringify(b ?? "");
@@ -30,5 +33,5 @@
     if (!!a.archived !== !!b.archived) out.push(b.archived ? "收進封存" : "從封存拿出來");
     return out;
   }
-  root.PrepCore = { PACK, SERVE, raw, portion, count, serves, start, fmt, diff };
+  root.PrepCore = { PACK, SERVE, raw, portion, cup, count, serves, start, fmt, diff };
 })(typeof window !== "undefined" ? window : globalThis);
