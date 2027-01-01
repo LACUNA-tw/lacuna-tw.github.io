@@ -5,7 +5,9 @@
   const raw = (d) => d.rows.filter(wet).reduce((a, r) => a + (+r.q || 0), 0);
   const portion = (d) => +d.yield || raw(d) || 1;
   /* 差不到 0.15 份就不多備一份，跟原本表上的進位一致 */
-  const forPacks = (d, p) => Math.max(1, Math.ceil((p * PACK) / portion(d) - 0.15));
+  /* 青壤照店裡的表固定份數，不用總量換算（老闆 2027-01-01 決定；三包由五包、七包等比推） */
+  const FIXED = { d06: { 3: 24, 5: 40, 7: 55 } };
+  const forPacks = (d, p) => FIXED[d.id]?.[p] || Math.max(1, Math.ceil((p * PACK) / portion(d) - 0.15));
   const forServes = (d, c) => Math.max(1, Math.ceil((c * SERVE) / portion(d) - 1e-9));
   const count = (d, s) => (s.by === "pack" ? forPacks(d, s.v) : s.by === "out" ? forServes(d, s.v) : Math.max(1, s.v));
   const serves = (d, s) => (s.by === "out" ? s.v : Math.floor((count(d, s) * portion(d)) / SERVE + 0.02));
