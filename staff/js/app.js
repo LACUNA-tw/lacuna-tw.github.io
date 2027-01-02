@@ -7,7 +7,7 @@ const ls={get(k){try{return JSON.parse(localStorage.getItem('lacuna-prep-'+k))}c
 const UNITS=['g','ml','drop','滴','撮','包','瓶','個','片','顆','份'],PACKS=[[3,'三包'],[5,'五包'],[7,'七包']];
 const SECS=['蒸餾液','舒肥風味酒','點茶','基底','澄清與奶洗','酸','糖漿','酊劑','Foam／裝飾泡泡','Garnish','出杯'],GROUPS=['調酒','期間限定','無酒精','半成品'];
 let base={drinks:[],preps:[]},over={prep_drinks:[],prep_items:[]},log=[],ready=false;
-let S={tab:'mix',id:null,q:'',f:'all',x:1,edit:null},drinks=[],preps=[],ses=ls.get('ses')||{};
+let S={tab:'mix',id:null,q:'',f:'all',x:1,edit:null,trail:[]},drinks=[],preps=[],ses=ls.get('ses')||{};
 for(const k in ses)if(Date.now()-ses[k].at>12*36e5)delete ses[k]; /* 勾選留 12 小時，隔天自動清空 */
 let who='',me=null,staff=[],tm;
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),3400)};
@@ -19,12 +19,18 @@ const semi=d=>d.group==='半成品',tabOf=x=>isD(x.id)&&!semi(x)?'mix':'prep';
 const isD=id=>/^[da]/.test(id||''),cur=()=>S.id?(isD(S.id)?drinks:preps).find(x=>x.id===S.id):null;
 const prepOf=n=>preps.find(p=>!p.archived&&p.section!=='出杯'&&(p.name===n||(p.aka||[]).includes(n)));
 /* 半成品（例如時滯優格洗）也是材料，優先連到它的配方 */
-const linkOf=n=>drinks.find(d=>!d.archived&&d.group==='半成品'&&(d.name===n||(d.aka||[]).includes(n)))||prepOf(n);
-const usedBy=p=>{const n=[p.name,...(p.aka||[])];return drinks.filter(d=>!d.archived).flatMap(d=>d.rows.filter(r=>n.includes(r.n)).map(r=>({d,r})))};
+const linkOf=n=>drinks.find(d=>!d.archived&&d.group==='半成品'&&(d.name===n||(d.aka||[]).includes(n)))||prepOf(n)||drinks.find(d=>d.archived&&semi(d)&&(d.name===n||(d.aka||[]).includes(n)));
+const usedBy=p=>{const n=[p.name,...(p.aka||[])];return drinks.filter(d=>!d.archived||p.archived).flatMap(d=>d.rows.filter(r=>n.includes(r.n)).map(r=>({d,r})))};
 const sess=d=>ses[d.id]||(ses[d.id]={...C.start(d),ticks:{},at:Date.now()});
 const keepSes=d=>{ses[d.id].at=Date.now();ls.set('ses',ses)};
 const when=t=>new Date(t).toLocaleString('zh-TW',{year:new Date(t).getFullYear()===new Date().getFullYear()?undefined:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
 const main=r=>r.filter(x=>!x.after);
+
+/* 返回：記得從哪裡點進來，回到原本那一頁、那個分類和捲動位置 */
+const spot=()=>({tab:S.tab,id:S.id,f:S.f,q:S.q,y:scrollY});
+const listOf=o=>({tab:tabOf(o),id:null,f:o.archived?'old':'all',q:''});
+const backTo=o=>{const t=S.trail.at(-1)||listOf(o),p=t.id&&[...drinks,...preps].find(x=>x.id===t.id);
+ return '回'+(p?p.name:t.tab==='log'?'修改紀錄':t.q.trim()?'搜尋結果':t.tab==='mix'?(t.f==='old'?'酒款封存':'酒款列表'):t.f==='old'?'備料封存':'備料列表')};
 
 /* 主面板 */
 function facts(){const d=cur(),e=$('#facts');if(!e||!d)return;const s=sess(d),n=C.count(d,s),m=main(d.rows);
@@ -34,7 +40,7 @@ function facts(){const d=cur(),e=$('#facts');if(!e||!d)return;const s=sess(d),n=
 function head(){
  const o=cur(),h=$('#hero');h.classList.toggle('home',!o);
  if(!o){const t={mix:'Premix 比例',prep:'備料做法',log:'修改紀錄',admin:'管理'}[S.tab];$('#head').innerHTML=`<h1>${t}</h1>${S.tab==='log'?'<p class="sub">誰在何時把什麼改成什麼，都能還原</p>':S.tab==='admin'?'<p class="sub">同仁名單、備份和匯入，只有管理者看得到</p>':`<input class="seek" id="q" type="search" value="${esc(S.q)}" placeholder="找酒款、備料或材料，例如 蔓越莓酸" aria-label="搜尋酒款、備料或材料" autocomplete="off">`}`;return}
- const back=`<button class="crumb" data-home>回${tabOf(o)==='mix'?'酒款':'備料'}列表</button>`;
+ const back=`<button class="crumb" data-home>${esc(backTo(o))}</button>`;
  if(S.edit){$('#head').innerHTML=back+`<h1 style="font-size:34px">${o.name?'編輯 '+esc(o.name):'新增'}</h1>`;return}
  if(isD(o.id)){const pk=o.mode==='pack';
   $('#head').innerHTML=back+`<h1>${esc(o.name)}</h1>${o.en?`<p class="sub" lang="en">${esc(o.en)}</p>`:''}<p class="sub note">${esc([o.archived?'已封存':'',o.note].filter(Boolean).join('。')||(pk?`每杯${o.rows.some(r=>r.after)?'酒液':'出'} 90 ml，一包 700 ml`:o.group))}</p><div class="batch">${pk?`<div class="cups"><button data-step="-1" aria-label="少出一杯">−</button><input id="cups" type="number" inputmode="numeric" min="1" max="999" aria-label="要出的杯數"><button data-step="1" aria-label="多出一杯">+</button><label for="cups">杯</label></div><div class="preset" role="group" aria-label="包數">${PACKS.map(p=>`<button data-pack="${p[0]}">${p[1]}</button>`).join('')}</div>`:''}<div class="por"><label for="por">備料</label><input id="por" type="number" inputmode="numeric" min="1" max="999"><span>份</span>${pk?'':`<button class="alt" style="background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)" data-batch>${esc(o.batchName||'預設')}</button>`}</div></div><dl class="facts" id="facts"></dl>`;facts()}
@@ -47,7 +53,7 @@ function head(){
 const isDrop=u=>u==='drop'||u==='滴';
 const dropG=r=>{for(const x of [r,...[...drinks].sort((a,b)=>!!a.archived-!!b.archived).flatMap(d=>d.rows).filter(x=>x.n===r.n)]){const m=String(x.note||'').match(/100\s*(?:滴|drop)\s*[≈約=＝]\s*(\d+(?:\.\d+)?)\s*g/i);if(m&&+m[1]>0)return m[1]/100}return 0};
 const qty=(v,u,r)=>{const g=r&&isDrop(u)?v*dropG(r):0;return `<div class="qt${isDrop(u)?' dr':''}"><b>${fmt(v)}</b><span>${esc(u)}</span>${g?`<small>約 ${g>=1?g.toFixed(1):g.toFixed(2)} g</small>`:''}</div>`};
-const rowH=(d,s,n)=>r=>{const on=!!s.ticks[r.k];return `<div class="row ${on?'done':''}"><button class="tick" role="checkbox" aria-checked="${on}" aria-label="${esc(r.n)} 已加入" data-tick="${esc(r.k)}"></button><div>${linkOf(r.n)?`<button class="nm" data-open="${linkOf(r.n).id}">${esc(r.n)}</button>`:`<div class="nm">${esc(r.n)}</div>`}<div class="per">一份 ${fmt(+r.q||0)} ${esc(r.u)}${r.note?'，'+esc(r.note):''}</div></div>${qty((+r.q||0)*n,r.u,r)}</div>`};
+const rowH=(d,s,n)=>r=>{const on=!!s.ticks[r.k];return `<div class="row ${on?'done':''}"><button class="tick" role="checkbox" aria-checked="${on}" aria-label="${esc(r.n)} 已加入" data-tick="${esc(r.k)}"></button><div>${linkOf(r.n)?`<button class="nm" data-open="${linkOf(r.n).id}">${esc(r.n)}</button>`:`<div class="nm">${esc(r.n)}</div>`}<div class="per">${r.q==null?esc(r.note||''):`一份 ${fmt(+r.q||0)} ${esc(r.u)}${r.note?'，'+esc(r.note):''}`}</div></div>${r.q==null?'<div class="qt"><small>另外算</small></div>':qty((+r.q||0)*n,r.u,r)}</div>`};
 const rowsH=d=>{const s=sess(d);return main(d.rows).map(rowH(d,s,C.count(d,s))).join('')};
 const liqRows=p=>p.items.map(r=>`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="nm">${esc(r.n)}</div><div class="per">總液體 × ${fmt(r.q)}${r.note?'，'+esc(r.note):''}</div></div>${qty(r.q*(S.liq||p.ratio),'g')}</div>`).join('');
 /* 酒款卡片只放中英文名稱，份量和材料點進去看；英文名可在編輯頁填，或直接寫在中文名後面 */
@@ -65,9 +71,9 @@ function homeH(){
  if(S.tab==='log')return logBox(log,'全部修改');if(S.tab==='admin')return me.owner?adminH():'';
  if(S.q.trim())return found();
  const chip=(v,t)=>`<button data-f="${esc(v)}" aria-pressed="${S.f===v}">${esc(t)}</button>`;
- if(S.tab==='mix'){const l=drinks.filter(d=>S.f==='old'?d.archived:!d.archived&&!semi(d)&&(S.f==='all'||d.group===S.f));
+ if(S.tab==='mix'){const l=drinks.filter(d=>semi(d)?false:S.f==='old'?d.archived:!d.archived&&(S.f==='all'||d.group===S.f));
   return `<div class="chips">${chip('all','第二季')}${GROUPS.filter(g=>g!=='調酒'&&g!=='半成品').map(g=>chip(g,g)).join('')}${chip('old','封存')}<button class="end" data-new="d">新增酒款</button></div>${l.length?`<div class="list duo">${l.map(card).join('')}</div>`:'<p class="empty">這裡沒有酒款。</p>'}`}
- const half=S.f==='all'||S.f==='半成品'?drinks.filter(d=>!d.archived&&semi(d)):[],l=preps.filter(p=>S.f==='old'?p.archived:!p.archived),ss=[...new Set([...SECS,...l.map(p=>p.section)])].filter(x=>l.some(p=>p.section===x));
+ const half=S.f==='old'?drinks.filter(d=>d.archived&&semi(d)):S.f==='all'||S.f==='半成品'?drinks.filter(d=>!d.archived&&semi(d)):[],l=preps.filter(p=>S.f==='old'?p.archived:!p.archived),ss=[...new Set([...SECS,...l.map(p=>p.section)])].filter(x=>l.some(p=>p.section===x));
  return `<div class="chips">${chip('all','全部')}${chip('半成品','半成品')}${ss.map(x=>chip(x,x)).join('')}${chip('old','封存')}<button class="end" data-new="p">新增備料</button></div>${half.length?`<h2 class="sec">半成品</h2><div class="list">${half.map(card).join('')}</div>`:''}${ss.filter(x=>S.f==='all'||S.f==='old'||S.f===x).map(x=>`<h2 class="sec">${esc(x)}</h2><div class="list">${l.filter(p=>p.section===x).map(pcard).join('')}</div>`).join('')||(half.length?'':'<p class="empty">這裡沒有備料。</p>')}`}
 const usedH=o=>{const u=usedBy(o);return u.length?`<section class="card"><h2>用在這些酒款</h2><div style="margin-top:8px">${u.map(({d,r})=>`<div class="row" style="grid-template-columns:minmax(0,1fr) auto;min-height:56px"><button class="nm" data-open="${d.id}">${esc(d.name)}${r.n!==o.name?`<span class="per">　${esc(r.n)}</span>`:''}</button><div class="qt"><small>一份</small> <b style="font-size:28px">${fmt(+r.q||0)}</b><span>${esc(r.u)}</span></div></div>`).join('')}</div></section>`:''};
 function viewH(o){const hist=log.filter(l=>l.ref===o.id);
@@ -87,7 +93,8 @@ function body(){document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribut
 const keep=()=>window.claude?.hot?.snapshot?.(()=>S);
 const draw=()=>{head();body();keep()};
 const hash=()=>S.id||S.tab;
-const go=(p,push=true)=>{Object.assign(S,{edit:null},p);if(push&&location.hash.slice(1)!==hash())try{history.pushState(null,'','#'+hash())}catch{}draw();scrollTo(0,0)};
+const mark=()=>{try{history.replaceState({...spot(),trail:S.trail},'')}catch{}};
+const go=(p,push=true)=>{const y=p.y||0;p={...p};delete p.y;if(push)mark();Object.assign(S,{edit:null},p);if(push&&location.hash.slice(1)!==hash())try{history.pushState({...spot(),y,trail:S.trail},'','#'+hash())}catch{}draw();scrollTo(0,y)};
 const fromHash=()=>{const h=location.hash.slice(1);if((['mix','prep','log'].includes(h)||h==='admin'&&me?.owner))return{tab:h,id:null};const o=[...drinks,...preps].find(x=>x.id===h);return o?{id:h,tab:tabOf(o)}:null};
 
 /* 換算 */
@@ -116,9 +123,9 @@ async function save(arch){const e=S.edit,k=isD(e.id)?'rows':'items',l=e[k];
  if(await commit(n,old)){S.clash=null;if(ses[n.id]){ses[n.id].ticks={};keepSes(n)}go({id:n.id,edit:null},false);toast('已儲存')}}
 
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset,o=cur();
- if(d.tab)go({tab:d.tab,id:null,f:'all',q:''});
- else if('home' in d){if(S.edit?.fresh)go({id:null});else go({id:null})}
- else if(d.open){const t=[...drinks,...preps].find(x=>x.id===d.open);if(t)go({id:t.id,tab:tabOf(t),x:1,liq:null})}
+ if(d.tab)go({tab:d.tab,id:null,f:'all',q:'',trail:[]});
+ else if('home' in d){if(S.edit?.fresh||!o)go({id:null});else{const t=S.trail.at(-1)||listOf(o);go({...t,x:1,liq:null,trail:S.trail.slice(0,-1)})}}
+ else if(d.open){const t=[...drinks,...preps].find(x=>x.id===d.open);if(t){const up=S.trail.at(-1);if(o&&up?.id===t.id)go({...up,x:1,liq:null,trail:S.trail.slice(0,-1)});else go({id:t.id,tab:o&&S.tab!=='log'?S.tab:tabOf(t),x:1,liq:null,trail:[...S.trail,spot()].slice(-12)})}}
  else if(d.f){S.f=d.f;body();keep()}
  else if(d.tick){const s=sess(o),on=s.ticks[d.tick]=!s.ticks[d.tick];b.setAttribute('aria-checked',on);b.parentNode.classList.toggle('done',on);facts();keepSes(o)}
  else if(d.step){setBy('out',C.serves(o,sess(o))+ +d.step)}
@@ -144,7 +151,7 @@ document.addEventListener('input',ev=>{const t=ev.target,d=t.dataset;
  else if(d.k){S.edit[isD(S.edit.id)?'rows':'items'][d.i][d.k]=t.value;keep()}
  else if(d.h){S.edit[d.h]=t.value;keep()}});
 document.addEventListener('change',ev=>{if(['cups','por'].includes(ev.target.id)){ev.target.blur();facts()}});
-addEventListener('popstate',()=>{const h=fromHash()||{tab:'mix',id:null};go(h,false)});
+addEventListener('popstate',ev=>{const h=fromHash()||{tab:'mix',id:null},t=ev.state;go(t?{...h,tab:t.tab||h.tab,f:t.f||'all',q:t.q||'',y:t.y,trail:t.trail||[]}:{...h,trail:[]},false)});
 
 /* 管理 */
 function adminH(){return `<section class="card"><h2>同仁名單</h2><p class="mute" style="margin-top:4px">名單上的 Gmail 才進得來。停用後就看不到配方，過去的修改紀錄會保留。</p><div style="margin-top:8px">${staff.map(p=>`<div class="log"><div><p>${esc(p.name)}${p.owner?'（管理者）':p.active?'':'（已停用）'}</p><small>${esc(p.id)}</small></div>${p.owner?'':`<button class="alt" data-toggle="${esc(p.id)}">${p.active?'停用':'恢復'}</button>`}</div>`).join('')}</div>
