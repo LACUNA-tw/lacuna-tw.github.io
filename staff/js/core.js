@@ -19,7 +19,7 @@
   const amt = (r) => (r.q == null ? "" : fmt(r.q) + (r.u ? " " + r.u : ""));
   function diff(a, b) {
     const out = [], key = b.rows ? "rows" : "items", old = new Map((a[key] || []).map((r) => [r.k, r]));
-    const T = { name: "名稱", en: "英文名稱", note: "備註", method: "做法", section: "分類", group: "分類" };
+    const T = { name: "名稱", en: "英文名稱", garnish: "Garnish", note: "備註", method: "做法", section: "分類", group: "分類" };
     for (const f in T) if (!same(a[f], b[f])) out.push(f === "name" || f === "en" || f.length === 7 || f === "group" ? `${T[f]}：${a[f] || "空白"} → ${b[f] || "空白"}` : `${T[f]}改為：${b[f] || "空白"}`);
     for (const r of b[key] || []) {
       const p = old.get(r.k); old.delete(r.k);
