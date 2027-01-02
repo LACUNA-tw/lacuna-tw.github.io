@@ -33,7 +33,7 @@
   const copyDoc = m => JSON.parse(JSON.stringify(monthDoc(m)));
   const title = m => `${yearOf(m)} 年 ${moOf(m)} 月`;
   function suggest(m) { // 主責開店：找最久沒輪到的人
-    const o = staff().filter(s => s.open && s.active !== false && s.kind === 'ft'); if (!o.length) return '';
+    const o = staff().filter(s => s.open && !s.kitchen && s.active !== false && s.kind === 'ft'); // 廚房的人可以代開店，不當主責 if (!o.length) return '';
     const last = id => Object.keys(D.months).filter(k => k < m && D.months[k].mainOpener === id).sort().pop() || '';
     return o.slice().sort((a, b) => last(a.id).localeCompare(last(b.id)))[0].id;
   }

@@ -96,7 +96,7 @@
     function dayCost(d) {
       if (closed.has(d)) return 0;
       let off = 0, open = 0, floor = 0, mgr = 0, k = kOk[d - 1];
-      for (let i = 0; i < st.length; i++) { if (offAt(i, d)) { off++; continue; } if (st[i].s.open) open++; if (st[i].s.mgr) mgr++; if (st[i].s.kitchen) { if (!k) k = true; else floor++; } else floor++; }
+      for (let i = 0; i < st.length; i++) { if (offAt(i, d)) { off++; continue; } if (st[i].s.open && !st[i].s.kitchen) open++; if (st[i].s.mgr) mgr++; if (st[i].s.kitchen) { if (!k) k = true; else floor++; } else floor++; }
       let c = 0; if (hasMgr && !mgr) c += 2000; if (!open) c += 900; if (!k) c += 900; if (floor < S.minFloor) c += 350 * (S.minFloor - floor); const short = need[d - 1] - floor - fOk[d - 1]; if (short > 0) c += (busy[d - 1] ? 150 : 200) * short;
       if (busy[d - 1] && off > S.busyMaxOff) c += 45 * (off - S.busyMaxOff); return c + off * off * 4 + (busy[d - 1] ? off * 14 : 0);
     }
@@ -144,8 +144,9 @@
 
     // 3. 開店：主責上班就由主責開，主責休的日子由其他能開店的人平均分
     const openers = ft.filter(s => s.open), main = openers.find(s => s.id === inp.mainOpener) || null, cnt = {}; openers.forEach(s => cnt[s.id] = 0);
-    const left = []; D.forEach(d => { if (closed.has(d)) return; if (main && works(main, d)) { cells[main.id][d] = 'VO'; return; } left.push(d); });
-    left.map(d => ({ d, c: openers.filter(s => works(s, d)) })).sort((a, b) => a.c.length - b.c.length || a.d - b.d).forEach(({ d, c }) => {
+    const left = []; D.forEach(d => { if (closed.has(d)) return; if (main && works(main, d) && cells[main.id][d] !== 'K') { cells[main.id][d] = 'VO'; return; } left.push(d); });
+    left.map(d => ({ d, c: openers.filter(s => works(s, d) && cells[s.id][d] !== 'K') })) // 顧廚房的人不能同時開店
+      .sort((a, b) => a.c.length - b.c.length || a.d - b.d).forEach(({ d, c }) => {
       if (!c.length) return; c.sort((a, b) => cnt[a.id] - cnt[b.id] || (cells[a.id][d - 1] === 'VO') - (cells[b.id][d - 1] === 'VO')); cells[c[0].id][d] = 'VO'; cnt[c[0].id]++;
     });
 
@@ -163,7 +164,7 @@
     const { month, staff } = inp, cells = JSON.parse(JSON.stringify(inp.cells)), n = daysIn(month), closed = new Set(inp.closed || []), added = [];
     const op = staff.filter(s => s.kind === 'ft' && s.open && cells[s.id]), cnt = Object.fromEntries(op.map(s => [s.id, 0])), left = [];
     for (let d = 1; d <= n; d++) { if (closed.has(d)) continue; const o = op.find(s => cells[s.id][d] === 'VO'); if (o) { if (o.id !== inp.mainOpener) cnt[o.id]++; } else left.push(d); }
-    left.map(d => ({ d, c: op.filter(s => cells[s.id][d] === 'W' || cells[s.id][d] === '') })).sort((a, b) => a.c.length - b.c.length || a.d - b.d).forEach(({ d, c }) => {
+    left.map(d => ({ d, c: op.filter(s => ['W', 'F', ''].includes(cells[s.id][d])) })).sort((a, b) => a.c.length - b.c.length || a.d - b.d).forEach(({ d, c }) => {
       const m = c.find(s => s.id === inp.mainOpener), p = m || c.sort((a, b) => cnt[a.id] - cnt[b.id] || (cells[a.id][d - 1] === 'VO') - (cells[b.id][d - 1] === 'VO'))[0]; if (!p) return; cells[p.id][d] = 'VO'; if (!m) cnt[p.id]++; added.push([d, p.id]);
     });
     return { cells, added: added.sort((a, b) => a[0] - b[0]) };
@@ -224,7 +225,7 @@
       if (s.kind === 'owner') { c[d] = 'V'; r.on = [...new Set([...r.on, d])].sort((a, b) => a - b); x.cover = [...new Set([...x.cover, d])].sort((a, b) => a - b); }
       else if (s.kind === 'pt') c[d] = s.kitchen ? 'K' : lateCode(m, d);
       else {
-        r.must = [...new Set([...(r.must || []), d])]; c[d] = s.kitchen ? (any('K', d) ? 'F' : 'K') : s.open && !any('VO', d) ? 'VO' : 'W';
+        r.must = [...new Set([...(r.must || []), d])]; c[d] = s.kitchen && !any('K', d) ? 'K' : s.open && !any('VO', d) ? 'VO' : s.kitchen ? 'F' : 'W';
         if (was === 'X') { // 少休的那天，找影響最小的一天補回去
           const score = () => check(now()).issues.reduce((a, i) => a + (i.level === 'bad' ? 100 : 3), 0), base = score(); let best = null;
           for (let k = 1; k <= n; k++) {
